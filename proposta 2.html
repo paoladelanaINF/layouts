@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframe – Cards Texto x Fotos</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .card-bg { background: linear-gradient(135deg, #14286a 0%, #0f2160 60%, #1a3580 100%); }
+  .tile-grid { transform: rotate(-18deg) scale(1.35); transform-origin: center; }
+  .tile { background:#3b4a52; border:1px solid rgba(255,255,255,.35); }
+  .area-transition { transition: flex-basis .35s ease, width .35s ease; }
+  [contenteditable]:focus { outline: 2px dashed rgba(255,255,255,.5); outline-offset: 3px; border-radius: 4px; }
+  input[type=range] { accent-color: #0f2160; }
+  .handle { cursor: col-resize; }
+  .handle:hover .grip, .dragging .grip { background: rgba(255,255,255,.9); }
+</style>
+</head>
+<body class="bg-slate-100 min-h-screen font-sans text-slate-800">
+
+<header class="max-w-6xl mx-auto px-6 pt-8 pb-4 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-xl font-bold text-[#0f2160]">Wireframe · Cards de conteúdo</h1>
+    <p class="text-sm text-slate-500">Arraste a divisória, use o controle deslizante ou clique nas barras para ajustar a proporção. Clique no título para editar.</p>
+  </div>
+  <div class="flex items-center gap-2">
+    <span class="text-xs text-slate-500 mr-1">Proporção em todos:</span>
+    <button data-preset="50" class="preset px-3 py-1.5 text-xs rounded-md border border-slate-300 bg-white hover:bg-slate-50">50/50</button>
+    <button data-preset="60" class="preset px-3 py-1.5 text-xs rounded-md border border-slate-300 bg-white hover:bg-slate-50">60/40</button>
+    <button data-preset="70" class="preset px-3 py-1.5 text-xs rounded-md border border-slate-300 bg-white hover:bg-slate-50">70/30</button>
+    <button data-preset="80" class="preset px-3 py-1.5 text-xs rounded-md border border-slate-300 bg-white hover:bg-slate-50">80/20</button>
+    <button id="addCard" class="ml-2 px-3 py-1.5 text-xs rounded-md bg-[#0f2160] text-white hover:bg-[#1a3580]">+ Adicionar card</button>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 pb-12">
+  <section class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+    <div id="cards" class="grid gap-5 sm:grid-cols-2"></div>
+  </section>
+</main>
+
+<template id="cardTpl">
+  <article class="card group relative">
+    <button class="remove absolute -top-2 -right-2 z-20 w-6 h-6 rounded-full bg-white border border-slate-300 text-slate-500 text-xs opacity-0 group-hover:opacity-100 hover:text-red-600 transition" title="Remover card">✕</button>
+
+    <div class="frame card-bg relative h-52 rounded-xl overflow-hidden flex select-none shadow-md">
+      <!-- Área de texto -->
+      <div class="text-area area-transition relative px-4 pt-5 pb-4 flex flex-col overflow-hidden">
+        <h2 class="title text-white font-semibold text-[15px] leading-snug mb-4" contenteditable="true" spellcheck="false"></h2>
+        <div class="lines flex flex-col gap-[7px]"></div>
+      </div>
+
+      <!-- Divisória arrastável -->
+      <div class="handle relative w-3 flex-shrink-0 flex items-center justify-center">
+        <div class="h-[88%] border-l border-dashed border-white/40"></div>
+        <div class="grip absolute w-1.5 h-8 rounded-full bg-white/30 transition"></div>
+      </div>
+
+      <!-- Área de fotos -->
+      <div class="photo-area area-transition relative overflow-hidden bg-[#1c3a86]">
+        <div class="tile-grid absolute inset-[-30%] grid grid-cols-3 gap-2 p-2 content-center"></div>
+      </div>
+    </div>
+
+    <!-- Barras de proporção -->
+    <div class="bars flex gap-1 mt-3">
+      <button class="bar-text area-transition h-6 rounded-md bg-[#0f2160] text-white text-xs whitespace-nowrap overflow-hidden hover:brightness-125"></button>
+      <button class="bar-photo area-transition h-6 rounded-md bg-[#5279a8] text-white text-xs whitespace-nowrap overflow-hidden hover:brightness-110"></button>
+    </div>
+
+    <input type="range" min="20" max="90" step="5" class="ratio w-full mt-2 opacity-60 hover:opacity-100 transition" aria-label="Proporção de texto">
+  </article>
+</template>
+
+<script>
+  const tileSVG = `
+    <svg viewBox="0 0 60 72" class="w-full h-full">
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg>`;
+
+  const state = [
+    { title: 'Biblioteca multimídia de referência internacional', ratio: 70 },
+    { title: 'Programa de atualização e complementação curricular', ratio: 70 },
+  ];
+
+  const cardsEl = document.getElementById('cards');
+  const tpl = document.getElementById('cardTpl');
+
+  function renderLines(container, ratio) {
+    // Mais espaço de texto → mais linhas de placeholder
+    const count = Math.max(3, Math.round(ratio / 8));
+    const widths = [100, 94, 88, 100, 92, 86, 100, 90, 96, 84, 100, 88];
+    container.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const w = i === count - 1 ? 62 : widths[i % widths.length];
+      const d = document.createElement('div');
+      d.className = 'h-[5px] rounded-full bg-white/55';
+      d.style.width = w + '%';
+      container.appendChild(d);
+    }
+  }
+
+  function applyRatio(card, ratio) {
+    ratio = Math.min(90, Math.max(20, Math.round(ratio)));
+    card._data.ratio = ratio;
+    const photo = 100 - ratio;
+    card.querySelector('.text-area').style.flexBasis = ratio + '%';
+    card.querySelector('.photo-area').style.flexBasis = photo + '%';
+    card.querySelector('.bar-text').style.width = ratio + '%';
+    card.querySelector('.bar-photo').style.width = photo + '%';
+    card.querySelector('.bar-text').textContent = ratio + '% Texto';
+    card.querySelector('.bar-photo').textContent = photo + '% Fotos';
+    card.querySelector('.ratio').value = ratio;
+    renderLines(card.querySelector('.lines'), ratio);
+  }
+
+  function makeCard(data) {
+    const card = tpl.content.firstElementChild.cloneNode(true);
+    card._data = data;
+
+    const title = card.querySelector('.title');
+    title.textContent = data.title;
+    title.addEventListener('input', () => data.title = title.textContent);
+    title.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); title.blur(); } });
+
+    const grid = card.querySelector('.tile-grid');
+    for (let i = 0; i < 12; i++) {
+      const t = document.createElement('div');
+      t.className = 'tile rounded-md aspect-[5/6] overflow-hidden';
+      t.innerHTML = tileSVG;
+      grid.appendChild(t);
+    }
+
+    card.querySelector('.ratio').addEventListener('input', e => applyRatio(card, +e.target.value));
+    card.querySelector('.bar-text').addEventListener('click', () => applyRatio(card, data.ratio + 10));
+    card.querySelector('.bar-photo').addEventListener('click', () => applyRatio(card, data.ratio - 10));
+
+    card.querySelector('.remove').addEventListener('click', () => {
+      const idx = state.indexOf(data);
+      if (idx > -1) state.splice(idx, 1);
+      card.remove();
+    });
+
+    // Arrastar a divisória
+    const handle = card.querySelector('.handle');
+    const frame = card.querySelector('.frame');
+    handle.addEventListener('pointerdown', e => {
+      handle.setPointerCapture(e.pointerId);
+      frame.classList.add('dragging');
+      card.querySelectorAll('.area-transition').forEach(el => el.style.transition = 'none');
+      const move = ev => {
+        const r = frame.getBoundingClientRect();
+        applyRatio(card, ((ev.clientX - r.left) / r.width) * 100);
+      };
+      const up = () => {
+        frame.classList.remove('dragging');
+        card.querySelectorAll('.area-transition').forEach(el => el.style.transition = '');
+        applyRatio(card, Math.round(data.ratio / 5) * 5); // encaixa de 5 em 5
+        handle.removeEventListener('pointermove', move);
+        handle.removeEventListener('pointerup', up);
+      };
+      handle.addEventListener('pointermove', move);
+      handle.addEventListener('pointerup', up);
+    });
+
+    applyRatio(card, data.ratio);
+    return card;
+  }
+
+  function renderAll() {
+    cardsEl.innerHTML = '';
+    state.forEach(d => cardsEl.appendChild(makeCard(d)));
+  }
+
+  document.querySelectorAll('.preset').forEach(btn =>
+    btn.addEventListener('click', () =>
+      cardsEl.querySelectorAll('.card').forEach(c => applyRatio(c, +btn.dataset.preset))
+    )
+  );
+
+  document.getElementById('addCard').addEventListener('click', () => {
+    const d = { title: 'Novo card — clique para editar o título', ratio: 70 };
+    state.push(d);
+    const c = makeCard(d);
+    cardsEl.appendChild(c);
+    const t = c.querySelector('.title');
+    t.focus();
+    document.getSelection().selectAllChildren(t);
+  });
+
+  renderAll();
+</script>
+</body>
+</html>
