@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta 3 · Cards com edição e anotações | MBA em Engenharia de Redes · Faculdade Infnet</title>
+<style>:root{font-family:Arial,Helvetica,sans-serif;color:#202a3c;background:#edf1f6;--navy:#19345e;--ink:#183454;--blue:#126bad;--pale:#edf6fd}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}
+[hidden]{display:none!important}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid #3c8ee8;outline-offset:3px}
+.lab{position:sticky;top:0;z-index:5;padding:8px 12px;background:#f2f5f9;border-bottom:1px solid #d4deeb}
+.lab-inner{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px;font-size:13px}
+.lab strong{color:var(--navy)}
+.lab button,.settings button,.edit-toggle,.dialog-close{color:var(--navy);background:#fff;border:1px solid #c5d0df;border-radius:6px;padding:7px 10px}
+.lab button[aria-pressed=true],.settings button[aria-pressed=true],#jump{background:var(--navy);color:#fff;border-color:var(--navy)}
+.devices{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+#viewport{width:100%;background:#e7ebf1}
+#page{width:var(--page-width,100%);zoom:var(--page-scale,1);margin-inline:auto;background:#fff;container:page / inline-size}
+.wrap{width:min(90%,1160px);margin-inline:auto}
+.section{padding-block:45px}
+[id]{scroll-margin-top:110px}
+h2{font-size:clamp(26px,3.15cqi,42px);letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin:0 0 18px}
+h3{line-height:1.3}
+p,li,dd{line-height:1.55}
+p+p{margin-top:10px}
+.network{background:#202020;color:#fff;font-size:11px;padding:6px 0}
+.site-header{background:var(--navy);color:white}
+.nav,.site-header nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 27px}
+.nav{min-height:70px;padding-block:12px}
+.nav nav{font-size:13px}
+.site-header a,.site-footer a{text-decoration:none}
+.site-header a:hover,.site-footer a:hover{text-decoration:underline}
+.brand{line-height:1.05;font-size:12px;letter-spacing:.08em;display:inline-block}
+.brand b{font-size:25px;letter-spacing:-.03em}
+.yellow{margin-left:auto;padding:11px 17px;color:#171711;background:#ffdf29;font-weight:bold;font-size:12px;border-radius:2px;text-align:center}
+.hero{padding:56px 0 64px;background:#071d32;color:white;position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,#06182bf5,#082039dd 60%,#071728aa),repeating-linear-gradient(95deg,transparent 0 115px,#43709555 116px 119px),repeating-linear-gradient(0deg,#193c51 0 18px,#101f34 19px 30px)}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(130px,1fr);align-items:center;gap:32px}
+.hero h1{font-size:clamp(28px,4.15cqi,55px);line-height:1.08;letter-spacing:-.035em;margin:12px 0 18px}
+.hero p{max-width:64ch;color:#e4edf7}
+.tag{display:inline-block;background:#ffdf29;color:#152237;padding:5px 9px;font-size:11px;font-weight:bold;border-radius:4px;letter-spacing:.075em}
+.seal{justify-self:center;display:grid;align-content:center;justify-items:center;text-align:center;gap:3px;width:clamp(120px,22cqi,240px);aspect-ratio:1;background:#fff;color:#153a73;border:5px solid #d7e3ee;border-radius:50%;outline:3px dashed #9bbad6;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 7px #274f80}
+.seal span{color:#986208;letter-spacing:.13em;font-size:clamp(11px,2cqi,24px)}
+.seal b{font-size:clamp(32px,7cqi,85px);line-height:.95}
+.seal small{font-size:clamp(8px,1.3cqi,15px);font-weight:bold}
+.seal strong{font-size:clamp(11px,1.6cqi,22px)}
+.curr{margin:0 0 12px;border:1px solid #dce8f1;border-radius:7px;overflow:hidden}
+.curr h3{background:var(--navy);color:#fff;font-size:16px;padding:10px 14px}
+.curr-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px}
+.curr details{background:var(--pale);border-radius:3px}
+summary{cursor:pointer;font-weight:650;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 10px;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:#315b84;font-size:18px}
+details[open]>summary:after{content:'−'}
+details p{padding:0 10px 14px;color:#47556a;font-size:14px}
+.line{border-bottom:1px solid #d9e1e9}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.about dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}
+.about dt{font-weight:bold}
+.unique h2,.blueprint h2,.testimonials h2,.values h2{text-align:center}
+.pillars,.related-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pillars article{text-align:center;padding:20px 14px;border-right:1px solid #cbd6e2;border-bottom:1px solid #e8edf3}
+.pillars h3,.blue-grid h3{font-size:18px;margin:11px 0}
+.pillars p,.blue-grid p{font-size:15px}
+.mark{font-size:24px;font-weight:bold;color:var(--blue)}
+.blueprint{background:var(--blue);color:#fff}
+.blueprint h2{color:white}
+.intro{max-width:72ch;text-align:center;margin:0 auto 24px}
+.blue-grid,.testimonial-grid,.benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.blue-grid article{background:white;color:#25344a;border-radius:12px;padding:29px;min-height:205px}
+.blue-grid .mark,.blue-grid h3{display:block;text-align:center}
+.copy-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,24%);gap:30px;align-items:center}
+.copy-split li{margin:0 0 7px}
+.spot{width:min(100%,190px);height:auto;justify-self:center}
+.career-text{padding-block:20px}
+.testimonial-grid article{text-align:center;border-top:2px solid #6c7b93;padding:24px 16px;color:#526075}
+.avatar{height:42px;width:42px;border-radius:50%;background:#e6edf4;margin:14px auto 8px}
+.skeleton{display:grid;gap:7px}
+.skeleton i{height:5px;background:#dfe7ef;border-radius:8px;width:94%;margin:auto}
+.skeleton i:nth-child(2n){width:84%}
+.skeleton i:last-child{width:64%}
+.chat{margin-top:24px;min-height:290px;background:#e9e9ec;display:grid;justify-items:center;padding:25px 16px;border-radius:4px}
+.chat-panel{width:min(100%,540px);text-align:left}
+.bubble{width:fit-content;background:white;border-radius:7px;padding:11px 15px;margin:0 0 8px}
+#chat-result{margin-top:8px}
+.chat button{background:#2465a6;color:white;border:0;border-radius:4px;padding:9px 14px}
+.values>p{text-align:center}
+.related h2{font-size:24px}
+.related article{border:1px solid #e3eaf2;border-radius:6px;overflow:hidden}
+.related img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.related h3{font-size:15px;padding:11px}
+.site-footer{background:var(--navy);color:white;padding:38px 0}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;font-size:14px}
+.footer-grid div a{display:block;margin-top:8px}
+.footer-grid small{grid-column:1/-1;margin-top:13px;color:#dce7f2}
+@container page (max-width:800px){.nav nav{gap:8px 15px}.pillars,.related-grid,.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container page (max-width:580px){
+  .section{padding-block:31px}
+  .nav nav{order:3;width:100%;padding-bottom:4px}
+  .yellow{padding:9px}
+  .hero{padding:31px 0}
+  .hero-layout,.curr-grid,.about,.blue-grid,.testimonial-grid,.copy-split{grid-template-columns:1fr}
+  .seal{justify-self:start}
+  .spot{width:125px;justify-self:start}
+  .blue-grid article{min-height:0;padding:22px}
+  .pillars article{padding:12px 7px}
+  .pillars h3{font-size:15px}
+}
+.benefits{text-align:center}
+.benefits h2{margin-bottom:12px}
+.benefits .intro{margin-bottom:25px;color:#455166}
+.benefit-grid{gap:18px;text-align:left;grid-auto-rows:1fr}
+.benefit-item{min-width:0;position:relative;display:flex;flex-direction:column}
+.benefit-card{display:grid;grid-template-columns:minmax(0,var(--ratio,60fr)) minmax(0,var(--visual,40fr));position:relative;isolation:isolate;flex:1;min-height:260px;overflow:hidden;border-radius:15px;background:#112b67;color:white}
+.benefit-copy{z-index:1;min-width:0;align-self:center;padding:22px;overflow-wrap:anywhere}
+.benefit-copy h3{font-size:clamp(17px,2cqi,25px);margin-bottom:10px}
+.benefit-copy p{font-size:15px;line-height:1.47}
+.benefit-art{position:relative;background:#102763;min-width:0;overflow:hidden}
+.art-grid{position:absolute;top:50%;left:50%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:111%;min-width:150px;max-width:276px;transform:translate(-50%,-50%) rotate(10deg)}
+.art-cover{display:block;width:100%;aspect-ratio:118/162;border-radius:3px;background:#101725;box-shadow:0 3px 7px #07102daa;color:#94a7db}
+.art-cover:nth-child(2){color:#d3966e}
+.art-cover:nth-child(3){color:#57b9be}
+.art-cover:nth-child(4){color:#b098df}
+.art-cover text{font:bold 14px Arial,sans-serif;fill:white}
+.art-cover path{fill:none;stroke:currentColor;stroke-width:2.6}
+.variant-2 .benefit-card,.variant-3 .benefit-card{background:linear-gradient(135deg,#14286a,#0f2160 60%,#18306f);box-shadow:0 4px 10px #0e1d491f;border-radius:12px}
+.variant-2 .benefit-art,.variant-3 .benefit-art{background:#203c7c}
+.variant-2 .art-grid,.variant-3 .art-grid{transform:translate(-50%,-50%) rotate(-16deg) scale(1.18)}
+.variant-2 .art-cover{background:#3b4a52;border:1px solid #98a8b4;color:#a2b6c9}
+.variant-3 .art-cover{background:#262b33;color:#9675e7}
+.variant-3 .art-cover:nth-child(2n){color:#5cced8}
+.variant-3 .benefit-grid{max-width:910px;margin-inline:auto;grid-auto-rows:auto;align-items:start}
+.variant-3 .benefit-card{min-height:232px}
+.settings{width:fit-content;max-width:100%;margin:0 auto 20px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:8px;border-radius:8px;background:#f1f4f8;border:1px solid #dbe4ef;font-size:13px}
+.settings label{display:flex;gap:6px;align-items:center}
+.settings button{font-size:13px}
+.settings input[type=range]{width:90px}
+.ratio-track{display:flex;gap:4px;margin-top:9px}
+.ratio-track button{border:0;border-radius:5px;min-width:0;padding:5px 2px;background:#112b67;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden}
+.ratio-track .image-ratio{background:#496f9b}
+.ratio-input{width:100%;margin:6px 0 0;accent-color:#112b67}
+.drag-split{position:absolute;z-index:2;top:9px;bottom:9px;left:var(--split,70%);width:17px;transform:translateX(-50%);cursor:col-resize;touch-action:none;display:grid;place-items:center}
+.drag-split:before{content:'';position:absolute;top:0;bottom:0;border-left:1px dashed #ffffff8c}
+.drag-split:after{content:'';width:5px;height:30px;border-radius:4px;background:#c8d4eda6}
+.remove-card{position:absolute;z-index:3;top:5px;right:5px;border:1px solid #d0daeb;color:#17294a;background:white;border-radius:50%;width:25px;height:25px;padding:0}
+.note{position:absolute;z-index:2;top:5px;left:8px;font-size:10px;padding:3px 5px;background:#fff0b7;color:#654212;border-radius:3px}
+.variant-3 .benefit-copy{padding-top:27px}
+.muted .benefit-card,.muted .benefit-art{background:#dce3ec;color:#273a4e}
+.muted .art-cover{background:#9da9b9;color:#e9eef4}
+.card-lines{display:none;text-align:left}
+.diagram .card-lines{display:grid;gap:7px;max-width:100%}
+.diagram .benefit-copy p{display:none}
+.card-lines i{height:5px;border-radius:6px;background:#a5b5d4}
+.card-lines i:nth-child(3n){width:86%}
+.card-lines i:nth-child(4n){width:95%}
+.card-lines i:last-child{width:60%}
+[contenteditable]{cursor:text}
+[contenteditable]:hover{outline:1px dashed currentColor;outline-offset:3px}
+[contenteditable]:focus-visible{outline:2px dashed currentColor;outline-offset:3px}
+.showcase{position:relative;max-width:820px;margin:0 auto;border-radius:18px;overflow:hidden;background:#fff;text-align:center;box-shadow:0 1px 9px #12214115;padding:27px 16px 16px}
+.showcase-white{background:linear-gradient(#fff 65%,#ececec)}
+.showcase h2{font-size:clamp(22px,3.15cqi,29px);margin-bottom:7px;color:#1b2a5c}
+.showcase .intro{font-size:15px;max-width:68ch;margin:0 auto 23px;color:#253657}
+.display-zone{position:relative;isolation:isolate}
+.shelf-books{display:flex;gap:clamp(3px,1cqi,7px);justify-content:center;align-items:end;padding:4px 7% 0;margin:auto}
+.shelf-books button{display:block;min-width:0;padding:0;border:0;border-radius:3px;flex:0 1 var(--width);background:#e6ebf2;box-shadow:0 5px 10px #1520333d}
+.shelf-books button:hover,.shelf-books button:focus-visible{transform:translateY(-4px)}
+.shelf-books img{width:100%;height:auto;aspect-ratio:var(--shape);object-fit:cover;border-radius:3px}
+.showcase-white .shelf-books{width:86%;padding-inline:0;border-bottom:2px solid #4a4a52}
+.shelf-stage{position:absolute;z-index:-1;inset:44% 0 0;border-radius:15px 15px 0 0;background:linear-gradient(#1d3f8a,#15336f 72%,#f1f3f7)}
+.shelf-stage svg{width:100%;height:100%;opacity:.6}
+.showcase figcaption{padding:12px 0 4px;font-size:13px;color:#303c4d}
+.shelf-tools{margin:11px auto 0}
+.edit-toggle{font-size:12px}
+.program{margin:17px auto 0;max-width:820px;padding:19px 22px;border-left:4px solid #264f86;background:#eef5fc;border-radius:5px;color:#24354f;text-align:left}
+.program h3{margin:0 0 6px;font-size:17px}
+.program p{font-size:14px}
+dialog{border:0;border-radius:12px;color:#172d4f;width:min(90vw,450px);padding:22px;text-align:center}
+dialog::backdrop{background:#061727a8}
+dialog h2{font-size:21px;margin:0 0 14px}
+dialog img{width:auto;height:auto;max-height:60vh;max-width:100%;margin:0 auto 12px;border-radius:3px}
+@container page (max-width:950px){.variant-1 .benefit-grid{grid-template-columns:1fr;grid-auto-rows:auto}}
+@container page (max-width:700px){.benefit-grid{grid-template-columns:1fr;grid-auto-rows:auto}}
+@container page (max-width:500px){
+ .variant-1 .benefit-card,.variant-3 .benefit-card{grid-template-columns:1fr;min-height:0}
+ .variant-1 .benefit-art,.variant-3 .benefit-art{min-height:165px}
+ .variant-1 .art-grid,.variant-3 .art-grid{width:70%;max-width:211px}
+ .benefit-copy{padding:16px}
+ .benefit-copy p{font-size:14px}
+ .variant-2 .benefit-copy{padding:15px 9px}
+ .variant-2 .benefit-card{min-height:220px}
+ .showcase{padding-inline:9px}
+ .shelf-books{padding-inline:3%}
+ .showcase-white .shelf-books{width:94%}
+}
+</style>
+</head>
+<body>
+<aside class="lab" aria-label="Controles do wireframe">
+  <div class="lab-inner">
+    <strong>Proposta 3 · Cards com edição e anotações</strong>
+    <div class="devices" role="group" aria-label="Largura da página">
+      <button data-device="auto" aria-pressed="true">Janela</button>
+      <button data-device="1440" aria-pressed="false">Desktop</button>
+      <button data-device="768" aria-pressed="false">Tablet</button>
+      <button data-device="375" aria-pressed="false">Celular</button>
+    </div>
+    <button id="jump">Ir à biblioteca ↓</button>
+  </div>
+</aside>
+<div id="viewport">
+<div id="page">
+<header class="site-header">
+  <div class="network"><div class="wrap">Instituto Infnet</div></div>
+  <div class="wrap nav">
+    <a href="#inicio" class="brand">FACULDADE<br><b>INFNET</b></a>
+    <nav aria-label="Navegação da página"><a href="#matriz">O que você vai aprender</a><a href="#sobre">Sobre o MBA</a><a href="#duvidas">Dúvidas frequentes</a></nav>
+    <a class="yellow" href="#valores">Informações e valores</a>
+  </div>
+</header>
+<main id="inicio">
+<section class="hero">
+  <div class="wrap hero-layout">
+    <div>
+      <span class="tag">MBA LIVE · EAD</span>
+      <h1>Pós-Graduação MBA em Engenharia de Redes de Computadores e Cloud com Automação e IA</h1>
+      <p><strong>Desenvolva as habilidades para projetar, administrar e automatizar redes e infraestrutura de nuvem.</strong></p>
+      <p>Explore redes corporativas, ambientes Microsoft e Linux, serviços em nuvem e segurança de redes. Aplique automação e IA ao trabalho com infraestrutura.</p>
+      <p>Estude em aulas ao vivo e aprofunde o aprendizado com atividades práticas.</p>
+    </div>
+    <div class="seal" aria-label="Nota máxima 5 no MEC, conforme o print de referência"><span aria-hidden="true">★★★★★</span><b>5</b><small>NOTA MÁXIMA</small><strong>MEC</strong></div>
+  </div>
+</section>
+<section class="wrap section" id="matriz">
+  <h2>O que você vai aprender</h2>
+  <article class="curr"><h3>Redes Cisco e Infraestruturas Automatizadas com IA</h3><div class="curr-grid"><details class="line"><summary>Redes Cisco, Automação e Switching</summary><p>Tópico de redes corporativas, conectividade e automação.</p></details><details class="line"><summary>Linux e Administração de Redes com Automação e IA</summary><p>Tópico de administração de redes e sistemas em Linux.</p></details></div></article><article class="curr"><h3>Infraestrutura Híbrida Microsoft com Automação e IA</h3><div class="curr-grid"><details class="line"><summary>Windows Server e Fundamentos de Microsoft Azure</summary><p>Tópico de infraestrutura em Windows Server e Azure.</p></details><details class="line"><summary>Administração Microsoft com Automação e IA</summary><p>Tópico de administração e automação de ambientes Microsoft.</p></details></div></article><article class="curr"><h3>Linux Server e Infraestrutura AWS com Automação e IA</h3><div class="curr-grid"><details class="line"><summary>Linux Server Profissional com Automação e IA</summary><p>Tópico de administração de servidores Linux.</p></details><details class="line"><summary>Infraestrutura AWS com Automação e IA</summary><p>Tópico de infraestrutura em nuvem na AWS.</p></details></div></article><article class="curr"><h3>Gestão Inteligente de Serviços e Segurança de Redes</h3><div class="curr-grid"><details class="line"><summary>Gestão Inteligente de Serviços de TI</summary><p>Tópico de práticas de gestão de serviços de tecnologia.</p></details><details class="line"><summary>Análise de Tráfego e Segurança de Infraestrutura</summary><p>Tópico de monitoramento, análise e segurança de redes.</p></details></div></article>
+  <details class="line"><summary>Mais sobre a matriz curricular</summary><p>Abra os tópicos acima para explorar a estrutura de cada bloco nesta prévia.</p></details>
+</section>
+<section class="wrap section about" id="sobre">
+  <div><h2>Sobre o MBA</h2>
+    <dl><div><dt>Modalidade</dt><dd>Live, com aulas ao vivo</dd></div><div><dt>Área</dt><dd>Redes e infraestrutura</dd></div><div><dt>Formação</dt><dd>Pós-graduação MBA</dd></div><div><dt>Aulas</dt><dd>Online</dd></div></dl>
+  </div>
+  <div><details class="line"><summary>Por que escolher este MBA?</summary><p>A formação reúne redes, cloud, segurança e automação em uma mesma trajetória.</p></details><details class="line"><summary>Quais são os pré-requisitos do curso?</summary><p>Consulte os pré-requisitos e a documentação na página oficial do curso.</p></details><details class="line"><summary>Conheça o coordenador</summary><p>A página oficial apresenta as informações da coordenação do MBA.</p></details></div>
+</section>
+<section class="wrap section unique">
+  <h2>Você só encontra no Infnet</h2>
+  <div class="pillars"><article><span class="mark" aria-hidden="true">◆</span><h3>Aulas ao vivo com interação real</h3><p>Converse com professores e colegas durante as aulas.</p></article><article><span class="mark" aria-hidden="true">▣</span><h3>Conteúdo atualizado</h3><p>Estude temas atuais de redes, automação e cloud.</p></article><article><span class="mark" aria-hidden="true">⌘</span><h3>Formação para engenharia</h3><p>Relacione conceitos e decisões a ambientes de infraestrutura.</p></article><article><span class="mark" aria-hidden="true">‹›</span><h3>Experiência em tecnologia</h3><p>Aplique o que aprende em atividades da área.</p></article></div>
+</section>
+<section class="blueprint section" id="blueprint-link">
+  <div class="wrap">
+    <h2>O blueprint do seu MBA Live</h2>
+    <p class="intro">Conheça o formato das aulas, os recursos de estudo e a estrutura da formação.</p>
+    <div class="blue-grid"><article><span class="mark" aria-hidden="true">▣</span><h3>Estrutura e duração</h3><p>O curso é organizado em blocos. A matriz apresenta os temas e as disciplinas de cada etapa da formação.</p></article><article><span class="mark" aria-hidden="true">▥</span><h3>Aprendizado e avaliação</h3><p>As aulas ao vivo e as atividades práticas ajudam você a aplicar os conceitos estudados.</p></article><article><span class="mark" aria-hidden="true">▤</span><h3>Ecossistema e acesso</h3><p>Acompanhe as atividades do curso no ambiente de ensino e use os recursos de estudo para aprofundar os conteúdos.</p></article><article><span class="mark" aria-hidden="true">✓</span><h3>Reconhecimento e diploma</h3><p>Consulte os detalhes sobre certificação e conclusão na página oficial do MBA.</p></article></div>
+  </div>
+</section>
+<section class="wrap section benefits variant-3" id="biblioteca" data-variant="3" aria-labelledby="benefits-title"><header class="benefits-heading"><h2 id="benefits-title" contenteditable="plaintext-only" spellcheck="false">O upgrade que coloca você em outro nível</h2><p class="intro" contenteditable="plaintext-only" spellcheck="false">Além da sua pós em Engenharia de Redes EAD, você terá acesso a um pacote de conteúdos extras, sem custo adicional, desenvolvido para fortalecer sua formação e ampliar suas oportunidades.</p></header><div class="settings" aria-label="Controles da seção"><label>Texto / fotos <input id="all-ratio" type="range" min="40" max="80" step="5" value="65" aria-label="Proporção de texto em todos os cards"><output id="ratio-result" for="all-ratio">65 / 35</output></label><label><input type="checkbox" id="muted"> Modo esboço</label><label><input type="checkbox" id="notes"> Anotações</label><button id="add-card">Adicionar card</button><button id="reset-cards">Restaurar</button></div><div class="benefit-grid"><article class="benefit-item"><button class="remove-card" aria-label="Remover card" type="button">×</button><span class="note" hidden></span><div class="benefit-card"><div class="benefit-copy"><h3 contenteditable="plaintext-only" spellcheck="false">Biblioteca multimídia de referência internacional</h3><p contenteditable="plaintext-only" spellcheck="false">O mesmo conteúdo que ajuda engenheiros de rede do Vale do Silício a se manterem à frente está agora ao seu alcance. Uma biblioteca viva de tecnologia, com livros, vídeos e laboratórios práticos atualizados constantemente — referência para profissionais das big techs.</p></div><div class="benefit-art" aria-hidden="true"></div></div></article><article class="benefit-item"><button class="remove-card" aria-label="Remover card" type="button">×</button><span class="note" hidden></span><div class="benefit-card"><div class="benefit-copy"><h3 contenteditable="plaintext-only" spellcheck="false">Programa de atualização e complementação curricular</h3><p contenteditable="plaintext-only" spellcheck="false">Diferencie sua carreira: faça até 2 eletivas bônus, sem custo adicional. Além de redes, domine temas estratégicos como DevOps, Cloud, IA e Soft Skills. Torne-se um especialista multifacetado, unindo técnica e visão de mercado com disciplinas atualizadas e aulas ao vivo.</p></div><div class="benefit-art" aria-hidden="true"></div></div></article></div></section>
+<section class="wrap section copy-split">
+  <div><h2>Para quem é esta pós-graduação em Redes?</h2>
+  <p>Para profissionais que querem avançar em redes, infraestrutura e cloud, com automação e IA aplicadas ao trabalho.</p>
+  <ul>
+    <li><strong>Quem já trabalha com redes ou suporte</strong> e quer assumir projetos e ambientes mais complexos.</li>
+    <li><strong>Quem atua em infraestrutura</strong> e quer aprofundar conhecimentos em cloud, segurança e automação.</li>
+    <li><strong>Quem vem de outras áreas de tecnologia</strong> e quer direcionar a carreira para redes e infraestrutura.</li>
+  </ul></div>
+  <img class="spot" src="data:image/webp;base64,UklGRjgDAABXRUJQVlA4ICwDAACQDwCdASo2AC0APi0Sh0IhoQqtA34MAWJQBhWeYimKmipfJ1YvUhtxPFw6mH+j3xrecv3Gchr8bma/kA4425nwNNSZW9M8/6Hlu+pPRH/3nXV/bf2QElbvQIqhkiw3t8GhGPwKfVxrxCnI/Hi6G8SPxVMJt6RdBcWY69z3DPQWWcKRVLJAAP7//pQrKJMOGuruG/2VGPUuCq7v00ae65MJS0FAD+7F/vJ8i0oG1/hfC2Gxhrz4D/9ijXqSK3JPbZ8aK4A6jyIeuAnccwPDiKQAAia4924eks2+/sEKDfzEArag77rnm5GqEgTRrYEYiJGxMUMm1az/UNP9ca+30mjJKv47LbEvz3k5CLDcF+oEz6mzu7TNk0OVBdzXhkBt+bjVfeidlDcUa86dgKG+EoS3g/Y8/p74bPPnMQ+i0/N1SSMqORlzemIAqZYFAHovKyvnQBt8AciWL8msS7FHH61Qmg1pbJwwjQntfm3Hv2+H/84Vr4Zjn1/Kcl35dX8I7n7wFuuX69Nrzw0K6GdGbxMZzexJyUNgwUvplwmHHGQbya9mi161xeRgl+tXalt7ewKNeerJvOfY6Y1E8N3s+Ny1aev89PhfFS3OE3YZ+WukS/Jpl6sIHeMX8yE+834osfX07++sPvRaxwrW7tsTiA/s4xoQQ3SImDvOZv5dvF3cJvvNfFrZEZlG0n1PfmViLnKyn9EmFvM96uHN4be3+Tu8hxgkhrp1AcoN/lZP7NpM2cYZiBTI+dtzFDjcFmIkRXphHklzyyjqpduLGrYwgWiize1WRtZrClcIQWcYGDwj0QzXxQmt93f+7xcymblXPWvXAgR1hSfp21oCgimyqOg5x8qPtyr/3NkrTYmKMwsT1pxnQN0iDjF6U7vMcfd6GtG1e5L2OtwQ2J64Xci+//MyeQx4xn6QC0XpVt1NJT4v04rnsOmLc2+PrnMnlmaZWH82CPh0YPO6Tyf3QpEYgn4apY5d2SYIxHb/UNHo96DbAGW5gxm6H1hUOTv0fJGh8VUMtMkGTKTlFgoBm22fH9iWbqSORJ5J7joMOvu9VdnekzRR/eV+kycAAAAAAA==" alt="" width="196" height="144">
+</section>
+<section class="wrap section career-text">
+  <h2>Existe um próximo nível na carreira em redes e infraestrutura</h2>
+  <p>Ambientes híbridos e serviços em nuvem ampliam as responsabilidades de quem trabalha com infraestrutura. A formação reúne redes, sistemas, cloud e segurança para ajudar você a compreender como essas frentes se conectam.</p>
+  <p>Automação e IA aparecem ao longo do curso como ferramentas para lidar com o trabalho de infraestrutura.</p>
+</section>
+<section class="wrap section copy-split">
+  <div><h2>Sua carreira após este curso</h2>
+  <p>Conheça algumas áreas de atuação relacionadas à formação.</p>
+  <ul><li>Engenharia de redes</li><li>Engenharia de infraestrutura</li><li>Análise de infraestrutura e cloud</li><li>Segurança de redes</li><li>Administração de sistemas</li></ul></div>
+  <img class="spot" src="data:image/webp;base64,UklGRsQEAABXRUJQVlA4ILgEAABQFwCdASo1AC4APi0Sh0IhoQtVm7YMAWJZgDDaCaHnsr4mTu5xTRPuvKcfttvMB+znUi3jjecp9ByG+svY/QD/jX3j/LcPOwXvT2KP7p+ZX9e51O5D/1vIdTFf6p/pf6b+Onxv/433K+2v50/5vuB/yX+g/7H7fPAd+yvsefrGRqgcjpy8lq8t9ymjYuJEiKSr1Lh4jcXGuGcn/OXs8npT+RU5GwcSz7yXNuxlH/gSwO1V0wMNlBUUBFQU0FuixTfDw4AA/v/+JoeGCS8wv85Pjz64+HA8TZiHfpgfpyu0I/2JalHj6ojmY0el9XCaFBcIDEvQfe2tX2BN9mleOvcLb5zGpp0ghd6sN7P0mf96k0KdmommONBE/Ip+9EBLXRuZkznVvqB1qzfkkIY7/naweplirZkSdqr354qKo+xN3bMjBCuWpSmDY4gbcJ89qTK6mtycW8YDGlqWg31zvCZ8n94JxeQf/+QGFo/jylnai6SG5OcSg0uXAAQAiLraES5Gb/W2MZcDB3pzOzUjInbnYd7nNNa7MnyiLB2NakuX7ssgDtNCi0Gtdhrq/qyNnStc8lyFWMHcbMpdIHYuWpYDi9RSjWV+jHUVZ39GxU0eWn9URxujDFQf8muOOv7pfntouPUvJtE6mvyOvI1/8As0+y0q9HZdfy5CIsdBa687+lW8NDKLqjZY/ysT8IM2ZMH9daSGHhCWsL3KwzhOw1ogRKb6KW/BAv+03L/c/yG+ner7zVp4yMrlRLyMKqxXjIIpW/gmaQTd3Jh+BlwLCrGn1v13RIvDy1bi6oq83XaZ//Cp1het8o5MHNbQPOfHoGsWmUrZ3NRlIw3yL6b6eUWdl6nAwx3o/AjN/QQkxm6XIvc7WgK14T1Zq++40PuUg1Otyw46G6eobmsfk7+cJzvly94QReeTHgstwka6/Lar0LX/fkxxgrP3unTfkkBX9q/2PDYR6BV6FZ59YRy8kVD4rv/4AEPNTNKHplIUtKuRKV3xktKW2SfYkgb3b/MC920a7XszC6I6QPjC2WI1vk5bysBQfQW1EKQw/SO+DjTim2rj02nB6sJqwMSAsQh4m4YImw/0iIB6+2UubTSCEAF6tZq4ODj/4McldXAMio2KZwTrNt2kzzbvAjyRJ8audibKJ7D6uqeSCUhMBY4NoJVN+18BXeBtk7LwkNzZNm5uzIyy7vCou2u4PW+OUO+1DP3Yi8fQttYA3Wp9YvArSisgb73R/w19ne5cuG5CFMrdGE/mueyUF3Kg9Cz/l2jP/NEVXozkcmZvi9uZwknHxUVZd2zE9HQPn95jvhrwWtKixwr/W7B+V47XiDtBL1pSDf1HMiM+TYKjfCJwq1jbKHYyEgAqlM8yClgF1/XUG37H2CfF+WhUQftaaJfaWboG4mFJc0ou2Qnk1NxcDfZC1wR0RDRRmdMV0lN8Yn/xm3RMHGBou66n70LaBt3kOz0OsSTil4klriyTLVQKogavYy2KP6Q2+Gs/8/rrD6cadnQUhhcbMlOb4GMBnNzatrt2STewke05v/rwCF4IZ2ao9vt7uVpBGia+PP5NFaByvwQafJV5cp8S6nZ3GI1deh8jkABe1MalxgAAAA==" alt="" width="196" height="175">
+</section>
+<section class="wrap section testimonials">
+  <h2>Depoimentos de alunos</h2>
+  <div class="testimonial-grid">
+    <article aria-label="Espaço reservado para depoimento de aluno"><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="avatar"></div><small>Depoimento de aluno</small></article>
+    <article aria-label="Espaço reservado para depoimento de aluno"><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div><div class="avatar"></div><small>Depoimento de aluno</small></article>
+  </div>
+</section>
+<section class="wrap section" id="duvidas">
+  <h2>Dúvidas frequentes</h2>
+  <details class="line"><summary>A pós-graduação é reconhecida pelo MEC?</summary><p>Consulte as informações de reconhecimento na página oficial do MBA.</p></details><details class="line"><summary>Qual é a nota do MEC para a modalidade?</summary><p>O selo da página de referência indica nota máxima 5.</p></details><details class="line"><summary>Qual é a duração do curso e quais são os dias de aula?</summary><p>A duração e os horários da próxima turma constam na página oficial do curso.</p></details><details class="line"><summary>Quais temas vou aprender durante o curso?</summary><p>Abra a matriz curricular para explorar redes, nuvem, automação e segurança.</p></details><details class="line"><summary>Preciso ter formação em tecnologia?</summary><p>Consulte os pré-requisitos do MBA antes de se inscrever.</p></details><details class="line"><summary>Como funcionam as aulas ao vivo?</summary><p>A apresentação do formato Live está na seção do blueprint, acima da biblioteca.</p></details><details class="line"><summary>Qual diploma é emitido após a conclusão?</summary><p>Os detalhes de certificação estão disponíveis na página oficial do curso.</p></details><details class="line"><summary>Como funcionam as avaliações?</summary><p>A seção do blueprint apresenta o formato de aprendizado e avaliação.</p></details><details class="line"><summary>Onde consulto valores e inscrição?</summary><p>Use a seção Informações e valores para visualizar a entrada de atendimento.</p></details>
+</section>
+<section class="wrap section values" id="valores">
+  <h2>Informações e valores</h2>
+  <p>Consulte informações sobre a próxima turma do MBA em Engenharia de Redes.</p>
+  <div class="chat"><div class="chat-panel"><div class="bubble">Olá! Quer saber mais sobre o MBA?</div><button id="chat-start">Ver opções</button><div class="bubble" id="chat-result" hidden>Prévia do atendimento. Para consultar turmas, valores e inscrições, acesse a página oficial do curso.</div></div></div>
+</section>
+<section class="wrap section related">
+  <h2>MBAs relacionados</h2>
+  <div class="related-grid"><article><img src="data:image/webp;base64,UklGRroEAABXRUJQVlA4IK4EAADQFgCdASo2AB4APikQhkIhoQz6AAwBQlAE6ZQjyX4D8YPYnpv9a1hEpsJTbec7p6Kd5g9EDpca4v+weBvgl8S+xvGkZJfjuFn0q+gl/Lf73vcuMeDd80/z3GB9MfQ7/Rv9nxpnyn/Jeej9Y/dP/n/Gb9B/+T/FfAL/M/6p/vfzj+ID2QeiZ+15OZW+Rx4joQNHeOkfr0Tr1YJCtYfdsVM22+QMpfZyZLUNjYTJNan9hr4y6Xm+aKoayYIllvtYgAD+yeE+QRMKSoGoIrvt5V5F48f6Y79kq65AD3+3J6+/zljn5anAI4F8/1fkN7ImBUshsRP5VeYWJa8iOgje2XZ7wvThVXwv+G+OHH78dWFOZVPjftSHKUfGHmJ1OMJl/arlnoiLrp9cL5JnJ+hoHt+2lv+qp8qvGaZ67FZMTPCB///jKZqJZ9PEbQSpDf/J09z0mOyVfCaj85VwjQkPkTkwZ+pUJaTIvR8uNwc8kHnd+NI97thmwyDYjyHSC7QaurtotDPdMfSkSITp3NUsI3z1XdNfG4u17aPUWIv2zVwv/LfHbi3ulxoUClKrk4nRcTkxabolppH9JpGiaXlL1mG7/RDBYwRQyshh/71aPHL1FRUrwMVrJO51eTjho9Uc8JwlRG9VmB77obFbSMaRkzGsX7LcHu521pz1/50GADr7dkc/zMT9xwJsDDMXLqT0QOem6dAKXFVkQ6D2TShECP/gLvySmrpjJxrYNkJSnz64YqM+6wPWV/WDwf/lWFS/ZDYQL994Y0VR7Nc+W/prH3XC68gBTZ3PVJ6cVoQdV3rrvP4glwXG6XX/6UFaIGfYzNu1MZ0fqIp3sIix4+CMZuzxspalE3/7bT/Q7+RIDSpMWkOcWubDomtBJe5C4WqeGr7Sa4/yqExG6APcw1733UNfUhSnZPkLTr2K1wH/4p/oEL8lJVmoiEH0zq0AL4NaW9Z6D3jQJlGPe5rYprR/YJddsUP5EipN63GIxSZ2zrAcJkIgNOuzkqAQquvD/2eyRtrO7TTIhffXAd9i61r1dsaUMuNecbzP+YF/1PSNx17FHqX6jMx0RVkUuCs7rVWCgdXkGOdfCiYRel+FYcjJUZvomskR6ath0cBwZhsaw4gF6GU2RF/ehHI3FUlx4pyT7O4ctiPP5vkvmEC4Q4CYkzi5atUAnU/roryLRkAT5HtkEgXc4+PH6hl5LFb0XWKQCYX+I4Dk0+1F1u4qfLl/fsvv2cSD9qBXG3j4sTv1jdbWqqBM/YItjGCETe/HYcIh/cA3t0lUW9Fg7XlKEh0+3aXVs9qAOvME3xKYJj9JXQBkl6JKplYDVPf/7q0FMbUGMyg2tn0weg2XqN3uRCBthZsGPCDVPAsz2Kz1ON5sZmmwy61NACU/kAD5/jE4+sDWXJYTpNnoQ2ezWyi3Z9VCHdnVmvoUCSOJLv73/1dyraF/sNJyZu9PcSLABkX3awuDLPZ/GpM5cUTpw/zzxLAPYnvz4w6h9jzvoQkVmcAkhdw7y4CnfHl0Dqjrr7Tj5Hgf0Q3edgGY0rW0DPZ/5rz6+j+Vax8ecTcoYo0vzH/Hu1WFu8nf5oTwfRPyv9n/P4AA" alt="" width="160" height="90"><h3>Engenharia Cloud</h3></article><article><img src="data:image/webp;base64,UklGRkoEAABXRUJQVlA4ID4EAABQEwCdASo3AB4APi0Qh0IhoQz+ZgAMAWJYwCdMoSGgOfyi+XgGbe+7L96InxfFn6C9seII8f9yPwnCD7ev5fya/3veCOQf03/WeClqBSHv8b4O3enno/43p9ZxfqD/xe4L/L/63/0uvp6Hn7FHpFy7935vCKzgDf5ROqnbWxEVgVkYRLZ+TyWGQ3xRoV3Gf6XlKU9B7CrxoyW5hO3iTefwiSyAAP70x/yGFQ4rp/ZjfBqX/VFc397iY9CV7ESX/VHUGr+WphVbpC+NWrPN/v0Kxhf1krEN5sTDZisc9p39607Zcy/46pSLVL+Dd+uL+rRf/Hd9tvRvjAzb72MiMGuOaI5CrQZVlEn+uLiS7tRSPne3d9+GyBemyu90hyIeikn660G9p0TLlCSvKQZ9tGYUL/44MkU4tFhtnte4+SwXmdeR7kf/FJeh/l2cy/fqYo/zjeZdGh5Ubj4sL13KvF6WOl+jQOVq+rMSViiM2ddJ4lYwe51b3g3uJDFcQCvk1uz8xFEc41thDL07P5FiqU3u9HFI8yTmKTE8n5E4QwP180obdrxakP0Gg0kwOuO+w1+/PgjD3TOBfD/zBdXft5qymkvAuFCS7HJmT1ynnE/ieSXx0+WWq6u3n6CztpbR5eDvdx+2d1jpVc6/IcIUiR8ixywz8e+s3T0xeqg8E2M8Y7/wv1/4xfusL4Bzjz5iD4sQRdaHvZr0c9Ai5a031jHePPH9jO//DNwxzf+jO211wU5mak7waKyigzHPUfTCU/e8ELlhgBeMjDvbJT3sb7y9E3HFKGImmcX2c/pB8eCXp94XOIP5/LW4MGDpTUmXRD+dRiaRlxvyDWyiyVimePiHSrweOKt0EXdmnGg2Ay3t/cY4OTT7rA5WlHZsQD/Yn+cB9yboAZaAIiAlLjb7XOzcgIT1GXVMMTiZcCRibCvh2lMRetlEDaQ44mTdxRru2Ui+1z+c8yRgFL5dpmS1jT7O2u5ykSyL4W0GBhtX3TSZMtir9pjGCYMllThDLB87ppvSOjGhEeEEXRkkuN5la6DIdPGNlRabxYZV//e6pKnIvvnCP//Z8cO5gIHI4lD7aJWv5AXyL3EJb+3msIvI0ZjRudxhuaryxwYsErJuj1+F/DOIrkeY1LnC7fF3GaDfVOUqGIGFg4NLVkEwdGudbSmXXdivfUZIkd4YOF+AYkbxo3SLcgrq4b/1idIKf/muF1lZ2B4b54JpXdUk7uRJQ28r8vn8OEalD9cy8/3MiyETNDVYNG08/IzWn0kri9oe9iuiO4sLZxbXJRs1HI/jKz9KUihTjE3vHRm0LWtzbML07kNoYV8+RnajfY71UaWmz0FeCqYuynMAN0/r6SnBGEQyVKTwpzOMeQj33nbO180TjHFNjRzAuLdoAlKe/piwV8n1x/g4vH+q/jCA/Cjxp9QpScPj/8GSKZEfeJZCAAA=" alt="" width="160" height="90"><h3>Redes, Segurança e Infraestrutura</h3></article><article><img src="data:image/webp;base64,UklGRkAEAABXRUJQVlA4IDQEAADQEwCdASo2AB4APi0Qh0KhoQsFVzIMAWJYgCdMoSAn6B+HP43fIJWf7xrxpVuRXoH9R+3c5430Yc7N7Gce7/PPA3wS+Jco/CHaH9H/1PCDKWMdf6jwLtR3uBz+f3LwBvEPN1593/D5WfoT/t+4N+sHpjdTJ+248vabsfFmU9hyOLBafpHPQ+gXzi7RniAe9kzvgmZpYmk8cIP6E2tWxeeDD+QIwVGVgAD+/72of59xrsI+CSz6hBzUOms+DdN31AZx2Q36MPUs8INkZGbNDioHExyVi+syXVEqSG/MSMqEpLon/xjEBKY7eEkKB1mCb57mER1fJjjTG1910C+EzomliWOsH814DNDIh3jb0gvv+o/vRA9HrcYU6DarHnJGP/hkvjNgWVZygz80HguMYE/n6s4pDP9+W+ZW+Kp7Qr8kCTC4in8zH8+VljmEo1PmT4u3lgov9gTNNNVhIUp7uvC2tE5XtYYPxaDecZeGEfyrbmtFp+N2DhiffpfraykpyZduiis9Ef/tiUABdKFyjz8C2dRjxscXITA0TYGPqjEdO2sw2ZrX3f8SfHVKc2gEEmc5pffnyleozvhxG1mxdJtgERmD+j7nqxwHqeZ8z+GokbwECmxf5AJEjW2As2W7/VysG6w8vASdpiOMLIbhI5ZAmRZxY+R/4+j4VwUWyUvn2TJTDL6iMKyJBFbqviYc4ms4v1AYBaMk01M6Vnr+NZRpaxzqE5D/Ljcd6op5/xi/wJ/ExAGApapcBrfwnWQeZv0y+60uQYn5QaAw+l0KVD8sI64X/yIOf7HSJOZlzCtEnkZmum0t3wMUWCtblYZ6v8mLLNuKVuPPVcN0i9N4WreG4iGOlKo4Y7XrQ8j/oMsJNW3iq3PuEnjwcQfyd1UXC8F/GJj5dVFk+u7J0QtQ9132W940+3/zPydTGtnFQcFaqXnUr3CF962mXhkEZLu6/JMsiGRf2R/7nv3F1JINv2tGFjsaarZpGzVRZD0D6uHN23LVj5Ed2O2KDRGA/yXUCYoP9o8Dv7bfMiPzRgYX6UsGv7STWrtSiqPPB28foqKT4tc83/yznqZ6pFsnaCB5fjgvGPkmUJnfHk5738+Rb4FruBONPRaamLayxXOO/qw+Xz0J9zuFcwcbN7QTgaBiKa9vxXRLE1Z7tH9qrLghoTuq6QfDc1JO245/5LdVrJyt875H4KdaNU/ijW6+Bn+5hIlWQ6gdUvoI2eN8fj/ZF+RF5gxkazoCOWGgQjbPB/moPvU3WVZz2vauiMuFyTPTGLSRSioWnPtdVth5lk5DfscYg8bkbizVfZMKUWipp4336o1x6uAnaZcbMPZNc5sRi+YcskEKY3Ad+k0rxdaPEtN5NgAXw3vxf/ac0JM6b+vzKq+b5ZAgxfqxMiBAGh7/ATD9pUx+C+xdk7wUrY0zJaJXjnwAAA==" alt="" width="160" height="90"><h3>Engenharia de Cibersegurança</h3></article><article><img src="data:image/webp;base64,UklGRoAEAABXRUJQVlA4IHQEAACQFQCdASo2AB4APi0Sh0IhoQsGqzIMAWJQBOmWEdrkTW2xaIXlXgPo7+c/i55j99Hyr7GaAf8T+wf3f8reQH2d5J/8F+VXAE8a/nP+b8AHUCuj/UDvffB/YA/lP9Q/1X5R/0n43P9TyofQP/V9wP+V/17/hfnB8XXsw9EVD7lUoBet1AVD/sTd/B3Kt97aDRaWJhywI70JxbLRslZjt6nss5RODjkGSJJZHjJxG8F6qsQ402TAAP7yk9UPeFuMZTnzWtxIm3VbFbty0EAQ2ERbZF81FbhCL8o+twxkPFU76I5n9qCO9ojB23n5uTpH76t+6C31+FimO1oq/+Wz+GocvZ5+6uuX//BLGhVsoR2auo1vWI/MwD6kh2D5brUzwDmhHUZuAh1KnS41iGtoplqBG371G4JeXte4SP9Su1cB0Z8kDCL/GKrATngiw1c0sCK9d8ObGZylbwrfafAIMn2o/bCSgMFpCEc910dJ6EhvDaD5QExFcBzR4Rt0fOV832bhpTUy48mWRT9RiAT+FAEfZjH1FwxyEBH+MFj5sCWbQe7sAjSxjEtfuZNOTWKHi7x5VWqj3XgWBJePWWffVr7Z/h9zy6DGRWD9yRwl4oU565sCxyxj543N13o3k5BGWLgdYFPCryr4zYfqaqnaP+AhP9NZVazyUbpEXz58ZvjgTSeEYHOSzAtz0/y+rOV12PuTnk8b1rx0VKVSJL9Fzrogozx5KfRzNIBdshfytWzJCkXapDxJ+3Q9zDdf70Zqoyts8C3/n/aCU9tNkF7VxtDMZ/rSfFa2LUOauP58hJn1yMIZkYkU39GbsFARphtX2JPUOSr1gaGeHQqPA1XGq6kqWUFeIkGNpfTSz2e/SUxp/nfrh+jX/DM1cLDSXyOSW8RkKPwDa/ZpBRutnyIpEpSJXP8W571/+zalFjueG/mNPtpsoHTnI8mEYCP7Fn7N23dPn0HanrW5bBBR/+jxcZa4MDgAmuCCK1TFEn+RizS6jenT4u6YMWfd5/fWO6TSi/INCxx33ToudBROZaCzbZ+ilBraQQbjoAEoQh2LgTZqVY8gpXPH/dEawA7dTT5xAnMuvQBqy5Z2BiqnVCVyAMxGEnhraWs0lLXPzCk7Ku2HV/cVsDzK4DFx7c9m0vXAZUls0Y7NIzvckmNfO11E+9MVlLKsjgfgROj+SxGGA4UWlQuMyn+ASfYJpCcdfKrUGLTd2cDMPst4hDymgiLUOP2USU0MTEn3TDgGLDzGIK23L/25dVAV/U6CtPKsIHvIqSXjBfeQxfAXWIoEKAln+12n+3tpfmO7BYLup4Q7NfSyVUVRjMO2/LsjeeXbuaLT2mDIdr9HgkO0x3Ho5hb1+6lEv7ses26oDbyPZmQCW3laMrRaOcknBG8AyOZYQEYoSr/pt3/k9qvYzRvGaIqfZ2MGX83WoxCbY56VPwjZ/iCkKehp0+D9eY98AMKhCo7NVYWN9FIH/ffOZ72uF9wp1Xlx8F/7GtSWkcK/40xL49x0azEoAAA=" alt="" width="160" height="90"><h3>DevOps e SRE</h3></article></div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+  <a href="#inicio" class="brand">FACULDADE<br><b>INFNET</b></a>
+  <div><strong>Sobre o curso</strong><a href="#matriz">Matriz curricular</a><a href="#sobre">Sobre o MBA</a><a href="#biblioteca">Biblioteca</a></div>
+  <div><strong>MBA Live</strong><a href="#blueprint-link" data-blueprint>Estrutura da formação</a><a href="#duvidas">Dúvidas frequentes</a></div>
+  <div><strong>Mais informações</strong><a href="#valores">Informações e valores</a><a href="#inicio">Voltar ao início ↑</a></div>
+  <small>Faculdade Infnet · Wireframe da página de curso</small>
+</div></footer>
+</div>
+</div>
+<template id="art-template"><div class="art-grid"><svg class="art-cover" viewBox="0 0 118 162"><text x="9" y="26">Redes Avançadas</text><path d="M10 148h44" style="stroke:white;stroke-width:1"/><path d="M-7 72 C14 34,37 40,61 75 S101 118,126 58"/><path d="M-7 80 C14 42,37 48,61 83 S101 126,126 66"/><path d="M-7 88 C14 50,37 56,61 91 S101 134,126 74"/><path d="M-7 96 C14 58,37 64,61 99 S101 142,126 82"/><path d="M-7 104 C14 66,37 72,61 107 S101 150,126 90"/><path d="M-7 112 C14 74,37 80,61 115 S101 158,126 98"/><path d="M-7 120 C14 82,37 88,61 123 S101 166,126 106"/></svg><svg class="art-cover" viewBox="0 0 118 162"><text x="9" y="26">Segurança de Redes</text><path d="M10 148h44" style="stroke:white;stroke-width:1"/><path d="M-7 72 C14 34,37 40,61 75 S101 118,126 58"/><path d="M-7 80 C14 42,37 48,61 83 S101 126,126 66"/><path d="M-7 88 C14 50,37 56,61 91 S101 134,126 74"/><path d="M-7 96 C14 58,37 64,61 99 S101 142,126 82"/><path d="M-7 104 C14 66,37 72,61 107 S101 150,126 90"/><path d="M-7 112 C14 74,37 80,61 115 S101 158,126 98"/><path d="M-7 120 C14 82,37 88,61 123 S101 166,126 106"/></svg><svg class="art-cover" viewBox="0 0 118 162"><text x="9" y="26">IA Aplicada</text><path d="M10 148h44" style="stroke:white;stroke-width:1"/><path d="M-7 72 C14 34,37 40,61 75 S101 118,126 58"/><path d="M-7 80 C14 42,37 48,61 83 S101 126,126 66"/><path d="M-7 88 C14 50,37 56,61 91 S101 134,126 74"/><path d="M-7 96 C14 58,37 64,61 99 S101 142,126 82"/><path d="M-7 104 C14 66,37 72,61 107 S101 150,126 90"/><path d="M-7 112 C14 74,37 80,61 115 S101 158,126 98"/><path d="M-7 120 C14 82,37 88,61 123 S101 166,126 106"/></svg><svg class="art-cover" viewBox="0 0 118 162"><text x="9" y="26">Linux Pro</text><path d="M10 148h44" style="stroke:white;stroke-width:1"/><path d="M-7 72 C14 34,37 40,61 75 S101 118,126 58"/><path d="M-7 80 C14 42,37 48,61 83 S101 126,126 66"/><path d="M-7 88 C14 50,37 56,61 91 S101 134,126 74"/><path d="M-7 96 C14 58,37 64,61 99 S101 142,126 82"/><path d="M-7 104 C14 66,37 72,61 107 S101 150,126 90"/><path d="M-7 112 C14 74,37 80,61 115 S101 158,126 98"/><path d="M-7 120 C14 82,37 88,61 123 S101 166,126 106"/></svg></div></template><template id="benefit-template"><article class="benefit-item"><button class="remove-card" aria-label="Remover card" type="button">×</button><span class="note" hidden></span><div class="benefit-card"><div class="benefit-copy"><h3 contenteditable="plaintext-only" spellcheck="false">Novo card</h3><p contenteditable="plaintext-only" spellcheck="false">Clique para editar o texto do card.</p></div><div class="benefit-art" aria-hidden="true"></div></div></article></template>
+<script>const page = document.getElementById('page');
+const viewport = document.getElementById('viewport');
+const deviceButtons = [...document.querySelectorAll('[data-device]')];
+let selectedDevice = 'auto';
+
+function fitPage() {
+  const width = selectedDevice === 'auto' ? viewport.clientWidth : Number(selectedDevice);
+  const scale = width ? Math.min(1, viewport.clientWidth / width) : 1;
+  page.style.setProperty('--page-width', selectedDevice === 'auto' ? '100%' : width + 'px');
+  page.style.setProperty('--page-scale', scale);
+}
+
+deviceButtons.forEach(button => button.addEventListener('click', () => {
+  const library = document.getElementById('biblioteca');
+  const previousTop = library.getBoundingClientRect().top;
+  const onLibrary = previousTop < innerHeight * .65 && library.getBoundingClientRect().bottom > 130;
+  selectedDevice = button.dataset.device;
+  deviceButtons.forEach(option => option.setAttribute('aria-pressed', option === button));
+  fitPage();
+  if (onLibrary) window.scrollBy(0, library.getBoundingClientRect().top - previousTop);
+}));
+window.addEventListener('resize', fitPage);
+fitPage();
+
+document.getElementById('jump').addEventListener('click', () => {
+  document.getElementById('biblioteca').scrollIntoView();
+});
+
+document.getElementById('chat-start').addEventListener('click', event => {
+  const result = document.getElementById('chat-result');
+  result.hidden = !result.hidden;
+  event.currentTarget.setAttribute('aria-expanded', !result.hidden);
+});
+
+const section = document.getElementById('biblioteca');
+const version = Number(section.dataset.variant);
+const grid = section.querySelector('.benefit-grid');
+const template = document.getElementById('benefit-template');
+const originalCards = [...grid.children].map(card => card.cloneNode(true));
+const originalText = [...section.querySelectorAll('.benefits-heading [contenteditable]')].map(element => element.textContent);
+const ratioInput = document.getElementById('all-ratio');
+const ratioResult = document.getElementById('ratio-result');
+const artTemplate = document.getElementById('art-template');
+
+function setRatio(item, value) {
+  const minimum = version === 2 ? 25 : 40;
+  const limit = version === 2 ? 85 : 80;
+  const text = Math.max(minimum, Math.min(limit, Math.round(value / 5) * 5));
+  const image = 100 - text;
+  item.style.setProperty('--ratio', text + 'fr');
+  item.style.setProperty('--visual', image + 'fr');
+  item.style.setProperty('--split', text + '%');
+  const track = item.querySelector('.ratio-track');
+  if (track) {
+    const textButton = track.querySelector('.text-ratio');
+    const imageButton = track.querySelector('.image-ratio');
+    item.querySelector('.ratio-input').value = text;
+    item.dataset.ratio = text;
+    textButton.style.flex = text;
+    imageButton.style.flex = image;
+    textButton.textContent = text + '% Texto';
+    imageButton.textContent = image + '% Fotos';
+  }
+}
+
+function updateNotes() {
+  const control = document.getElementById('notes');
+  if (!control) return;
+  [...grid.children].forEach((item, index) => {
+    const note = item.querySelector('.note');
+    note.hidden = !control.checked;
+    note.textContent = 'Card ' + (index + 1) + ' · H3 + parágrafo + imagem';
+  });
+}
+
+function wireCard(item) {
+  item.querySelector('.benefit-art').append(artTemplate.content.cloneNode(true));
+  item.querySelector('.remove-card')?.addEventListener('click', () => {
+    item.remove();
+    updateNotes();
+  });
+  if (version === 2) {
+    const slider = item.querySelector('.ratio-input');
+    const splitter = item.querySelector('.drag-split');
+    const card = item.querySelector('.benefit-card');
+    slider.addEventListener('input', () => setRatio(item, slider.value));
+    item.querySelector('.text-ratio').addEventListener('click', () => setRatio(item, Number(item.dataset.ratio) + 10));
+    item.querySelector('.image-ratio').addEventListener('click', () => setRatio(item, Number(item.dataset.ratio) - 10));
+    splitter.addEventListener('pointerdown', event => splitter.setPointerCapture(event.pointerId));
+    splitter.addEventListener('pointermove', event => {
+      if (!splitter.hasPointerCapture(event.pointerId)) return;
+      const bounds = card.getBoundingClientRect();
+      setRatio(item, (event.clientX - bounds.left) / bounds.width * 100);
+    });
+    setRatio(item, 70);
+  }
+  if (ratioInput) setRatio(item, Number(ratioInput.value));
+}
+
+[...grid.children].forEach(wireCard);
+document.querySelectorAll('[data-preset]').forEach(button => {
+  button.addEventListener('click', () => [...grid.children].forEach(item => setRatio(item, Number(button.dataset.preset))));
+});
+document.getElementById('add-card')?.addEventListener('click', () => {
+  const item = template.content.firstElementChild.cloneNode(true);
+  grid.append(item);
+  wireCard(item);
+  updateNotes();
+  item.querySelector('h3').focus();
+});
+ratioInput?.addEventListener('input', () => {
+  [...grid.children].forEach(item => setRatio(item, Number(ratioInput.value)));
+  ratioResult.textContent = ratioInput.value + ' / ' + (100 - ratioInput.value);
+});
+document.getElementById('diagram')?.addEventListener('change', event => section.classList.toggle('diagram', event.target.checked));
+document.getElementById('muted')?.addEventListener('change', event => section.classList.toggle('muted', event.target.checked));
+document.getElementById('notes')?.addEventListener('change', updateNotes);
+document.getElementById('reset-cards')?.addEventListener('click', () => {
+  grid.replaceChildren(...originalCards.map(card => card.cloneNode(true)));
+  if (ratioInput) {
+    ratioInput.value = 65;
+    ratioResult.textContent = '65 / 35';
+  }
+  for (const id of ['diagram', 'muted', 'notes']) {
+    const control = document.getElementById(id);
+    if (control) {
+      control.checked = id === 'diagram';
+      control.dispatchEvent(new Event('change'));
+    }
+  }
+  section.querySelectorAll('.benefits-heading [contenteditable]').forEach((element, i) => {
+    element.textContent = originalText[i];
+  });
+  [...grid.children].forEach(wireCard);
+  updateNotes();
+});
+
+updateNotes();
+</script>
+</body>
+</html>
