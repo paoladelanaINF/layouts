@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBA em Engenharia de IA | Proposta 2 · Cards com proporção ajustável</title>
+<style>
+:root{--navy:#19345c;--ink:#18304b;--blue:#1269a8;--pale:#eaf5fc;--paper:#fff;--yellow:#ffdb33}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color:#242d37;background:var(--paper);font:15px/1.55 Arial,Helvetica,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:2px solid #227ed0;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{color:var(--ink);line-height:1.19}
+h1{max-width:690px;font-size:clamp(29px,3.5vw,41px);letter-spacing:-.035em}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.025em;margin-bottom:18px}
+h3{font-size:18px}
+p+p{margin-top:10px}
+.wrap{width:min(1120px,88%);margin-inline:auto}
+.narrow{width:min(910px,88%);margin-inline:auto}
+.center{text-align:center}
+.headnote{background:#202323;color:#fff;font-size:12px;padding:5px 0}
+.navbar{background:var(--navy);color:#fff}
+.nav-inner{display:flex;gap:clamp(14px,3.4vw,44px);align-items:center;min-height:68px;padding-block:10px}
+.brand{display:block;flex:none}
+.brand img{width:121px;max-width:100%;height:auto}
+.navlinks{display:flex;gap:25px;align-items:center;flex:1;font-size:13px;font-weight:700}
+.navlinks a,.brand{text-decoration:none}
+.navlinks a:hover{text-decoration:underline}
+.cta{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:5px;background:var(--yellow);color:#1e2731;text-decoration:none;padding:9px 14px;font-weight:800;font-size:13px}
+.nav-inner>.cta{margin-left:auto;white-space:nowrap}
+.hero{background:#071626 radial-gradient(ellipse at 80% 53%,#123755 0%,#071626 60%);color:#edf5fc}
+.hero-layout{min-height:354px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:37px}
+.hero h1{color:#fff;margin:11px 0 16px}
+.hero p{max-width:690px;font-size:14px}
+.hero .tag{display:inline-block;background:var(--yellow);color:#172437;border-radius:3px;font-size:11px;font-weight:800;letter-spacing:.07em;padding:3px 8px;text-transform:uppercase}
+.badge{justify-self:center;width:clamp(132px,24vw,245px)}
+.curriculum{padding:34px 0 27px}
+.module{margin-bottom:13px}
+.module h3{background:var(--navy);color:#fff;border-radius:5px 5px 0 0;padding:13px 15px;font-size:15px}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f8fbfe;padding-top:3px}
+.subjects details{border:none;background:var(--pale);font-size:14px}
+details{border-bottom:1px solid #e0e5eb}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 4px;font-weight:700;color:#25364c}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);flex:none;margin-right:4px;margin-bottom:4px}
+details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+details>p{padding:0 10px 13px 4px;margin:0;font-size:.94em}
+.subjects summary,.subjects details>p{padding-left:14px;padding-right:12px}
+.subjects summary::after{content:"+";width:auto;height:auto;border:0;transform:none;font-size:16px;margin:0}
+.subjects details[open]>summary::after{content:"−";transform:none;margin:0}
+.about{display:grid;grid-template-columns:1fr 1.18fr;gap:45px;padding:21px 0 41px}
+.about summary{font-size:14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:14px;margin:0}
+.facts div{display:flex;gap:5px;flex-wrap:wrap}
+.facts dt{font-weight:700}
+.facts dd{margin:0}
+.differentials{padding:7px 0 38px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.highlight{padding:15px 11px 20px;border:1px solid #ebedf1;border-radius:6px;box-shadow:0 2px 4px #152a4610;text-align:center;background:white}
+.highlight h3{margin:9px 0;font-size:16px}
+.highlight p{font-size:13px}
+.icon{width:30px;height:30px;display:inline-grid;place-items:center;color:var(--navy)}
+.icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.blueprint{padding:36px 0 46px;background:var(--blue);color:white}
+.blueprint h2{color:white;margin-bottom:9px}
+.blueprint header p{font-size:14px}
+.blue-grid{margin-top:25px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.blue-card{background:white;color:#273443;border-radius:7px;padding:24px 27px;min-height:233px;box-shadow:0 2px 7px #12234325}
+.blue-card .icon{color:#176da7;display:grid;margin:auto}
+.blue-card h3{text-align:center;margin:9px 0 13px}
+.blue-card ul,.editorial ul{padding-left:17px;margin:8px 0 0;font-size:14px}
+.blue-card li+li,.editorial li+li{margin-top:8px}
+.editorial{padding:23px 0}
+.editorial p{max-width:850px}
+.with-art{display:grid;grid-template-columns:minmax(0,1fr) clamp(160px,25%,285px);align-items:center;gap:30px}
+.with-art img{width:100%;max-width:260px;justify-self:center}
+.testimonials{padding:31px 0 16px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.quote{border:1px solid #e3e8ef;box-shadow:0 2px 3px #1d365019;border-radius:5px;text-align:center;padding:19px 15px;color:#3f4d5d}
+.quote:last-child{grid-column:1/-1}
+.quote p{font-size:14px}
+.quote img{width:35px;height:35px;border-radius:50%;object-fit:cover;margin:12px auto 5px}
+.quote small{font-size:12px;color:#506074}
+.faq{padding:36px 0 25px}
+.faq summary{padding-block:12px}
+.info{padding:35px 0 27px}
+.info .intro{max-width:760px;margin:0 auto 18px}
+.contact-box{background:#edeff1;background-image:radial-gradient(#dfe5ea 1px,transparent 1px);background-size:19px 19px;min-height:252px;padding:27px 20px;display:grid;justify-items:center;align-content:start;gap:10px}
+.message{border-radius:8px;background:white;padding:10px 15px;box-shadow:0 2px 8px #273a5714}
+.contact-box button{border:0;border-radius:4px;background:#176db4;color:white;padding:9px 18px}
+.related{padding:15px 0 31px}
+.related h2{font-size:22px}
+.related .four article{border:1px solid #ebedf1;border-radius:6px;overflow:hidden}
+.related img{width:100%;aspect-ratio:1.8;object-fit:cover}
+.related h3{padding:10px;font-size:14px}
+.footer{background:var(--navy);color:#ecf3ff;padding:26px 0 25px;font-size:13px}
+.footer-grid{display:grid;grid-template-columns:1.05fr 1.2fr 1.25fr 1.15fr 1fr;gap:22px;min-height:220px}
+.footer h3{color:#fff;font-size:14px;margin-bottom:9px}
+.footer img{width:130px;margin-bottom:15px}
+.footer a{display:block;margin:5px 0;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.footer small{display:block;margin-top:26px}
+@media(max-width:800px){
+ .wrap,.narrow{width:calc(100% - 32px)}
+ .navlinks{gap:10px;font-size:12px}
+ .about{gap:20px}
+ .blue-card{padding:18px 15px}
+ .four{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footer-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:560px){
+ .headnote{font-size:11px}
+ .nav-inner{flex-wrap:wrap;gap:9px 14px}
+ .brand img{width:100px}
+ .navlinks{order:3;flex-basis:100%;justify-content:space-between;gap:8px;padding-bottom:3px}
+ .nav-inner>.cta{font-size:12px;padding:7px 10px}
+ .hero-layout,.about,.subjects,.blue-grid,.with-art,.quotes{grid-template-columns:minmax(0,1fr)}
+ .hero-layout{gap:13px;padding-block:25px}
+ .badge{width:132px;justify-self:start}
+ .blue-card{min-height:0}
+ .quotes article{grid-column:auto!important}
+ .with-art img{max-width:180px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* Cards do mesmo grupo com a mesma largura e altura */
+.subjects,.four,.blue-grid,.quotes{grid-auto-rows:1fr}
+.subjects summary{height:100%;min-height:72px}
+.subjects details[open]>summary{height:auto}
+.quotes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.quote:last-child{grid-column:auto}
+.quote{display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.related .four article{display:flex;flex-direction:column}
+@media(max-width:800px){.quotes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.quotes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.four{grid-template-columns:minmax(0,1fr)}}
+.vitrine{width:100%;overflow:hidden}
+
+.vitrine .head{text-align:center;margin:0 auto 24px}
+.vitrine .head h2{margin:0;color:#183456;font-size:clamp(26px,3.6vw,38px);line-height:1.16;letter-spacing:-.025em}
+.vitrine .head p{max-width:800px;margin:12px auto 0;color:#343a44;font-size:clamp(14px,1.6vw,17px);line-height:1.52}
+
+.vitrine{padding:30px 16px 34px;font-family:ui-sans-serif,system-ui,sans-serif}
+.vitrine .panel{max-width:1120px;margin:auto}
+.vitrine .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:20px}
+.vitrine .card{display:grid;grid-template-columns:minmax(0,70%) minmax(0,30%);height:224px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#14286a 0%,#0f2160 60%,#1a3580 100%);box-shadow:0 4px 8px rgba(0,0,0,.12)}
+.vitrine .text-area{min-width:0;padding:20px 16px 14px;overflow:hidden;border-right:1px dashed rgba(255,255,255,.4)}
+.vitrine .text-area h3{margin:0 0 16px;color:#fff;font-size:15px;font-weight:600;line-height:1.375}
+.vitrine .lines{display:flex;flex-direction:column;gap:7px}
+.vitrine .lines i{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.55)}
+.vitrine .photo-area{position:relative;min-width:0;overflow:hidden;background:#1c3a86}
+.vitrine .tile-grid{position:absolute;inset:-30%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;gap:8px;padding:8px;transform:rotate(-18deg) scale(1.35)}
+.vitrine .tile{aspect-ratio:5/6;border-radius:6px;overflow:hidden;background:#3b4a52;border:1px solid rgba(255,255,255,.35)}
+.vitrine .tile svg{width:100%;height:100%}
+@media(max-width:699px){.vitrine .cards{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:360px){.vitrine .card{height:248px}}
+</style>
+</head>
+<body id="inicio">
+<div class="headnote"><div class="wrap">Instituto Infnet</div></div>
+<header class="navbar">
+ <div class="wrap nav-inner">
+  <a class="brand" href="#inicio" aria-label="Faculdade Infnet, início"><img src="data:image/webp;base64,UklGRnoCAABXRUJQVlA4IG4CAADwDgCdASoqABAAPikQh0IhoQqrAAwBQliAJ0yhHA3pu8BGFB6zpgL6B+HPUmdmPWLJJ/cs4h/RPyAySf9s/KryYpBv+x/mBrif6l+V/srfu/9D/db/O+hX7Bn6Lf3/+q/uj8AHVD/oAI1lgzQtrGLV0pWhKCV+ZNo5B+kAyH5BwAD+/GzwCnoynH6kcam7PWiwFTNFISR9gbivuwfOKnXAXQvnbES5ty4xP49IbUut8JTu85ABSkq28gLYLvDn34AR/rWasMwfmUZ+KgY+3sfGLk28te7JaPM9fk/AxQQLeSkvHGIZPf+EN9s+4ug+QGSrDAbR2A78eTvKkRfx3R6Ky6dBPVBXKG/+Y63G1bLtz+AS8bRRe/dladksZe6egN09XYycjAfi+SNyw76TvyN7a1VngTuJ9k8vwaGOdewubQkfc3/J/3pZAUb/bY6cnxiwrMuk3S/v/SnAXaa/nG+5zczQMTar/f6fhj/5SG57xr6N2jgn+/38+a/9EJa6YhJzwAPnCdjskRH2gVKkJ7S0P/QAgfapecv9V9wNsTTFd2inZbMJf288zS//hh0U7aij8v9VHlL4YxycPw/h+KVFyigyj/TGmdwW/UXeIJAElP18VL6C6Zf7r55gy01H2e4vWaO9eJ6lo28OBPcB2tYL9UygzVPUCy6yL7xPgBB//zCZ43egw7Gu2BqTPyU9qCpo5/rTcAky5e3qV250wxAi1INgN7ser3sHhQ1TfqeFZLTkEsL7rYW+QcrdzrjShs+QxQ4L7DR4o3eKjWN+rPr7jmtGPwn9iF2rUTDubUi/ZTWNJkp1AxY65InZAAAA" alt="Faculdade Infnet"></a>
+  <nav class="navlinks" aria-label="Navegação da página">
+   <a href="#matriz">O que você vai aprender</a><a href="#sobre">Sobre o MBA</a><a href="#duvidas">Dúvidas frequentes</a>
+  </nav>
+  <a class="cta" href="#informacoes">Informações e valores</a>
+ </div>
+</header>
+<main>
+ <section class="hero" aria-labelledby="curso">
+  <div class="wrap hero-layout">
+   <div>
+    <span class="tag">Pós-graduação Live</span>
+    <h1 id="curso">MBA em Engenharia de IA, Machine Learning e Deep Learning</h1>
+    <p><strong>Desenvolva a capacidade de projetar inteligência artificial aplicada e generativa, do treinamento de modelos à criação de sistemas que resolvem problemas reais.</strong></p>
+    <p>Explore Machine Learning, Deep Learning, processamento de linguagem natural e agentes de IA em aulas ao vivo.</p>
+    <p>Aprenda a integrar modelos, dados e aplicações para levar soluções de IA da experimentação à produção.</p>
+   </div>
+   <img class="badge" src="data:image/webp;base64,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" alt="Selo nota 5 no MEC, exibido na página de referência">
+  </div>
+ </section>
+
+ <section class="curriculum wrap" id="matriz" aria-labelledby="matriz-titulo">
+  <h2 id="matriz-titulo">O que você vai aprender</h2>
+  <article class="module"><h3>Machine Learning com Scikit-learn e MLOps</h3><div class="subjects"><details><summary>Fundamentos de Machine Learning com Scikit-learn</summary><p>Explore técnicas de aprendizado supervisionado e avalie o desempenho de modelos.</p></details><details><summary>Operacionalização de modelos com MLOps</summary><p>Conheça práticas para versionar, publicar e acompanhar modelos em produção.</p></details></div></article><article class="module"><h3>Sistemas Cognitivos e Linguagem Natural</h3><div class="subjects"><details><summary>Processamento de Linguagem Natural</summary><p>Trabalhe com dados textuais e técnicas de processamento de linguagem natural.</p></details><details><summary>Sistemas Cognitivos com LLMs</summary><p>Explore como integrar modelos de linguagem em aplicações.</p></details></div></article><article class="module"><h3>Deep Learning e Visão Computacional</h3><div class="subjects"><details><summary>Redes Neurais Profundas</summary><p>Explore arquiteturas de redes neurais e seu processo de treinamento.</p></details><details><summary>Visão Computacional</summary><p>Aplique modelos a tarefas de interpretação de imagens.</p></details></div></article><article class="module"><h3>Agentes Autônomos com LangGraph</h3><div class="subjects"><details><summary>Orquestração de Agentes com LangChain</summary><p>Estruture tarefas para agentes, usando ferramentas e modelos de linguagem.</p></details><details><summary>Arquiteturas Multiagentes com LangGraph</summary><p>Explore fluxos que coordenam múltiplos agentes e gerenciam seu estado.</p></details></div></article>
+  <details><summary>Matriz completa</summary><p>Abra os blocos acima para explorar as disciplinas do wireframe.</p></details>
+ </section>
+
+ <section class="about wrap" id="sobre" aria-labelledby="sobre-titulo">
+  <div>
+   <h2 id="sobre-titulo">Sobre o MBA</h2>
+   <dl class="facts">
+    <div><dt>Formato</dt><dd>Aulas online e ao vivo</dd></div><div><dt>Área</dt><dd>Inteligência Artificial</dd></div>
+    <div><dt>Nível</dt><dd>Pós-graduação</dd></div><div><dt>Curso</dt><dd>MBA Live</dd></div>
+   </dl>
+  </div>
+  <div><details><summary>É reconhecido pelo MEC?</summary><p>Informações sobre o reconhecimento e a certificação podem ser consultadas com a equipe do Infnet.</p></details><details><summary>Quais são os pré-requisitos do curso?</summary><p>Consulte a equipe para confirmar os requisitos de ingresso.</p></details><details><summary>Conheça o coordenador</summary><p>A apresentação da coordenação faz parte da página oficial do curso.</p></details></div>
+ </section>
+
+ <section class="differentials narrow" aria-labelledby="diferenciais">
+  <h2 class="center" id="diferenciais">Você só encontra no Infnet</h2>
+  <div class="four"><article class="highlight"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 21v-3a6 6 0 0 1 12 0v3zM17 14a4 4 0 0 1 4 4v3h-4"/></svg></span><h3>Aulas ao vivo com interação real</h3><p>Participe das aulas, converse com professores e tire dúvidas ao longo das atividades.</p></article><article class="highlight"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6M10 7v6"/></svg></span><h3>LLMs e sistemas com agentes</h3><p>Explore aplicações de modelos de linguagem e de agentes de IA.</p></article><article class="highlight"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M2 21h20M10 8l-2 3 2 2m4-5 2 3-2 2"/></svg></span><h3>Engenharia de IA em produção</h3><p>Conecte o desenvolvimento de modelos ao trabalho de integrar e operar sistemas.</p></article><article class="highlight"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 6-5 6 5 6m8-12 5 6-5 6m-3-14-2 16"/></svg></span><h3>Base sólida em engenharia tech</h3><p>Pratique conceitos de programação, dados e avaliação de modelos.</p></article></div>
+ </section>
+
+ <section class="blueprint" aria-labelledby="blueprint">
+  <div class="narrow">
+   <header class="center">
+    <h2 id="blueprint">O blueprint do seu MBA Live</h2>
+    <p>A estrutura, a experiência de aprendizagem e os recursos que fazem parte do MBA.</p>
+   </header>
+   <div class="blue-grid"><article class="blue-card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M2 21h20M10 8l-2 3 2 2m4-5 2 3-2 2"/></svg></span><h3>Estrutura e duração</h3><ul><li><strong>Experiência Live</strong> — acompanhe as disciplinas em aulas online e ao vivo.</li><li><strong>Organização em blocos</strong> — percorra grupos de disciplinas organizados por tema.</li><li><strong>Calendário</strong> — consulte a programação com a equipe do Infnet.</li></ul></article><article class="blue-card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-3-9-3v16c4 0 7 1 9 3 2-2 5-3 9-3V3c-4 0-7 1-9 3Zm0 0v16"/></svg></span><h3>Aprendizagem e avaliação</h3><ul><li><strong>Atividades práticas</strong> — exercite conceitos com problemas ligados à área.</li><li><strong>Avaliações ao longo do curso</strong> — acompanhe seu progresso nas disciplinas.</li><li><strong>Projetos</strong> — integre conhecimentos de dados, modelos e software.</li></ul></article><article class="blue-card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-3-9-3v16c4 0 7 1 9 3 2-2 5-3 9-3V3c-4 0-7 1-9 3Zm0 0v16"/></svg></span><h3>Ecossistema e acesso</h3><ul><li><strong>Ambiente acadêmico</strong> — encontre os recursos das disciplinas.</li><li><strong>Comunidade</strong> — interaja com professores e colegas durante o MBA.</li><li><strong>Acesso online</strong> — acompanhe as aulas no formato Live.</li></ul></article><article class="blue-card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 2.2 3.4.1 1 3.4 2.6 2.3-1.1 3.2.4 3.4-3.1 1.5-1.6 3.1-3.3-.4-3.3 1-2.2-2.6-3.3-1-.3-3.4L2 12l2.2-2.6.1-3.4 3.4-1L10 2.4zM8 12l3 3 5-6"/></svg></span><h3>Reconhecimento e diploma</h3><ul><li><strong>Formação de pós-graduação</strong> — consulte as condições de certificação do MBA.</li><li><strong>Certificado</strong> — confirme os critérios de conclusão com a equipe do curso.</li></ul></article></div>
+  </div>
+ </section>
+
+ <section class="vitrine" aria-labelledby="vitrine-titulo">
+ <div class="panel">
+  <header class="head">
+   <h2 id="vitrine-titulo">O upgrade que coloca você em outro nível</h2>
+   <p>Além da sua pós em Engenharia de Redes EAD, você terá acesso a um pacote de conteúdos extras, sem custo adicional, desenvolvido para fortalecer sua formação e ampliar suas oportunidades.</p>
+  </header>
+  <div class="cards">
+   <article class="card">
+    <div class="text-area"><h3>Biblioteca multimídia de referência internacional</h3><div class="lines" aria-hidden="true"><i style="width:100%"></i><i style="width:94%"></i><i style="width:88%"></i><i style="width:100%"></i><i style="width:92%"></i><i style="width:86%"></i><i style="width:100%"></i><i style="width:90%"></i><i style="width:62%"></i></div></div>
+    <div class="photo-area" aria-hidden="true"><div class="tile-grid"><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div></div></div>
+   </article>
+   <article class="card">
+    <div class="text-area"><h3>Programa de atualização e complementação curricular</h3><div class="lines" aria-hidden="true"><i style="width:100%"></i><i style="width:94%"></i><i style="width:88%"></i><i style="width:100%"></i><i style="width:92%"></i><i style="width:86%"></i><i style="width:100%"></i><i style="width:90%"></i><i style="width:62%"></i></div></div>
+    <div class="photo-area" aria-hidden="true"><div class="tile-grid"><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div><div class="tile"><svg viewBox="0 0 60 72" >
+      <rect x="6" y="7" width="30" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="13" width="38" height="3" rx="1.5" fill="#fff"/>
+      <rect x="6" y="19" width="22" height="3" rx="1.5" fill="#fff"/>
+      <path d="M4 66 Q30 18 56 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+      <path d="M12 66 Q30 34 48 66" stroke="#9fb3c8" stroke-width="1.5" fill="none"/>
+    </svg></div></div></div>
+   </article>
+  </div>
+ </div>
+ </section>
+
+ <section class="wrap editorial with-art" aria-labelledby="publico">
+  <div>
+   <h2 id="publico">Para quem é este MBA?</h2>
+   <p>Para quem quer aprofundar seus conhecimentos em IA e aplicar modelos e agentes a problemas de negócio e tecnologia.</p>
+   <ul>
+    <li><strong>Desenvolvedores e profissionais de software</strong> que querem criar aplicações com IA.</li>
+    <li><strong>Profissionais de dados</strong> que desejam aprofundar o trabalho com modelos de aprendizado de máquina.</li>
+    <li><strong>Profissionais técnicos</strong> que já trabalham com código, dados ou automação e querem avançar na área.</li>
+   </ul>
+  </div>
+  <img src="data:image/webp;base64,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" alt="">
+ </section>
+
+ <section class="wrap editorial" aria-labelledby="proximo">
+  <h2 id="proximo">Existe um próximo nível na carreira em IA</h2>
+  <p>Projetar sistemas com IA envolve entender o problema, escolher a abordagem e avaliar a solução em condições reais. Para isso, é preciso conectar dados, modelos e software.</p>
+  <p>O MBA reúne esses conhecimentos em uma formação que passa pela construção de modelos e pelo desenvolvimento de aplicações e agentes de IA.</p>
+ </section>
+
+ <section class="wrap editorial with-art" aria-labelledby="carreira">
+  <div>
+   <h2 id="carreira">Sua carreira após este curso</h2>
+   <p>Conheça algumas funções ligadas à engenharia de inteligência artificial e ao desenvolvimento de soluções com modelos.</p>
+   <ul><li>Engenharia de Machine Learning</li><li>Engenharia de IA</li><li>Engenharia de Visão Computacional</li><li>Desenvolvimento de aplicações com IA generativa</li></ul>
+  </div>
+  <img src="data:image/webp;base64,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" alt="">
+ </section>
+
+ <section class="wrap testimonials" aria-labelledby="depoimentos">
+  <h2 class="center" id="depoimentos">Depoimentos de alunos</h2>
+  <div class="quotes"><article class="quote"><p>Experiência nas aulas</p><img alt="" src="data:image/webp;base64,UklGRlIBAABXRUJQVlA4WAoAAAAQAAAADQAAEQAAQUxQSCkAAAABDzD/ERFCTSQpUhERroSVgn8XyPi57DRE9D9cQgeD4/HZ73gcDEJdAABWUDggAgEAAFAGAJ0BKg4AEgA+KQ6GQiGGAQAGAKEsYBOmUA7F6rcvHP+e9wD9S/9lwDv6gDudA+w+n7fUdiY5Fd1gAP7/OXybssxCGgQSqa1/8jTc+YbPy1bV6CZ/zFX+FbJRWT8cNHz1Z01sr9bFP67p/wUf/7MamLHzXnv6hZ5z79sDwJIV1s85BMdZyjaJxx+Xz7SCYLo5h+6MyZ7a3FnzYFeE0wn9c9Pvc/fmnfv6woTfpe+6Zn9zwosNpxYR8v+9PwxLt1HBiU7/0cqL5/+eO2mwN/I+LtNHvwiST02HgcwQrY6Dp5jGp3BCGlajvV7VyBK8o//LTdzHO5/APJyb8Ee03tAAAA=="><small>Espaço reservado para depoimento</small></article><article class="quote"><p>Desenvolvimento profissional</p><img alt="" src="data:image/webp;base64,UklGRvIAAABXRUJQVlA4WAoAAAAQAAAACQAADgAAQUxQSB0AAAABDzD/ERFCUds2UKuRLvjrNwwR/Q/BKMvdX5aGAABWUDggrgAAABAEAJ0BKgoADwAAgA4lpAAyCt5JNcHfx3++/mVxgH6ZoLpj9CjXCKJAAP79mNZ101LrX/9WTA5O0Pw17+NJr4V9hepY48dFsfrof/ak9EdNn31/tAX7nz8vNlXc61u/gIpD4VZxGR8vfFBjw+nzt//7EPt/z01xH//kDj3BfSe8StHP+moeq9y+FnFDLjTiwX//zPC/4F2+n/xgNcPMLMeserHEn4f5/e0TCjCAAA=="><small>Espaço reservado para depoimento</small></article><article class="quote"><p>Aplicação no trabalho</p><img alt="" src="data:image/webp;base64,UklGRmwBAABXRUJQVlA4WAoAAAAQAAAADgAADQAAQUxQSCcAAAABDzD/ERFCQSSpDUUAEpDy0mIVGeldRET/IzRb94mJlf6Jie7ZQgEAVlA4IB4BAABQBQCdASoPAA4AAIAOJQBOhgqtYArFeYabAL5i9gD+FfyX/LfmZxgH7HHpSeNcMiAG0AAA/v8qT9+F3UP/BkhcY56nM6Kc/7bB/9T4c0OVUSJiEJyvHQ//m3zstOIKp8WusMw1g/te/sVLiKWf6ZUYqv9zQfdZEP+aC/0UBLHHf0C1btD6/2X/gdZ7qX/4ZYqv19fpna/9U//jRxZymhLlKmBn/9vX/cKwYEo2KEr//YIUu5AbV0G+VPACKQO+tcjQTxDcl8FeORfTlA+ziUh4a9S9+4QUE3wtb8WWy2pkj8WQv/9PR+mV+O+j++A3ZwTMPQle0R621Zb5taeFF0iPnOyiTXzP8N5y+ciPaT92/EWfrkLzp95mxxEMQAAA"><small>Espaço reservado para depoimento</small></article><article class="quote"><p>Trajetória no MBA</p><img alt="" src="data:image/webp;base64,UklGRj4BAABXRUJQVlA4WAoAAAAQAAAADQAAEAAAQUxQSCYAAAABDzD/ERFCTSMpUKgokXBS8O8CGT90aIjofxg5tywWp/9i0eJsBFZQOCDyAAAAUAYAnQEqDgARAD4pDoZCIYYBAAYAoS0gE6DTWLJpzmn8B5FPk//ae4B+pX+u6UD2QB2RRE9qYt/36AAA/v6fOhJZaG1XvpZI9Qt//coUtcdRqsCq0xay7OLz2A20zx9EUI9MEV+0+Cbh7GgmGyUOLupWvtp+EQoWqOsRqel+3jt9Z+RI/1M+2nisZImGa3iIx2t41CtfK/CvD78jNSd/htWHVk9dKcrllZgz7M59buYIZxYZ+tNtqMR7443W6G/MTdgkVVq/GKS7aBwlfng1ey2QCq2iH3C9KMqNA2NgpKJftCD89hEzjLh35kyYn1AAAAA="><small>Espaço reservado para depoimento</small></article></div>
+ </section>
+
+ <section class="wrap faq" id="duvidas" aria-labelledby="faq-titulo">
+  <h2 id="faq-titulo">Dúvidas frequentes</h2>
+  <details><summary>O certificado do MBA é reconhecido pelo MEC?</summary><p>Consulte a equipe do Infnet para confirmar as informações de certificação do curso.</p></details><details><summary>Qual é o formato das aulas?</summary><p>As aulas do MBA Live acontecem online e ao vivo.</p></details><details><summary>Qual é a duração do curso?</summary><p>O calendário da próxima turma pode ser consultado na seção de informações e valores.</p></details><details><summary>Quais livros e recursos posso usar durante o curso?</summary><p>A seção de benefícios apresenta os recursos complementares em teste neste wireframe.</p></details><details><summary>Para quem esse curso é mais indicado?</summary><p>Para profissionais de tecnologia que desejam avançar no desenvolvimento de soluções com IA.</p></details><details><summary>Como esse MBA se relaciona com a minha carreira?</summary><p>Na seção de carreira você encontra exemplos de funções ligadas à formação.</p></details><details><summary>Qual é a formação necessária para ingressar?</summary><p>A equipe do Infnet pode confirmar os requisitos para a turma desejada.</p></details><details><summary>Como funcionam as avaliações ao longo do curso?</summary><p>O blueprint apresenta a proposta de aprendizagem e avaliação.</p></details><details><summary>Como faço para me inscrever e pedir mais informações?</summary><p>Use a seção de informações e valores para testar o fluxo de atendimento.</p></details>
+ </section>
+
+ <section class="narrow info center" id="informacoes" aria-labelledby="informacoes-titulo">
+  <h2 id="informacoes-titulo">Informações e valores</h2>
+  <p class="intro">Consulte a equipe do Infnet para conhecer as próximas turmas, as condições de ingresso e os valores do MBA.</p>
+  <div class="contact-box">
+   <p class="message">Olá! Quer saber mais sobre o MBA em Engenharia de IA?</p>
+   <button type="button" id="contact-button" aria-expanded="false" aria-controls="contact-demo">Iniciar atendimento</button>
+   <p class="message" id="contact-demo" hidden>Atendimento simulado para o teste da página.</p>
+  </div>
+ </section>
+
+ <section class="wrap related" aria-labelledby="relacionados">
+  <h2 id="relacionados">MBAs relacionados</h2>
+  <div class="four"><article><img alt="" src="data:image/webp;base64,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"><h3>Data Science com IA</h3></article><article><img alt="" src="data:image/webp;base64,UklGRuQIAABXRUJQVlA4INgIAABwJACdASpWADEAPikQhUIhoQutduwMAUJZACxHt67X65+OXsMU3+v/SXwsBfe23G5+tfuT/K+9D8137Xeqn6XvOS6o30Jel4rvL7p+Kvmr4o/QvtxyDYgXyf7l/sf7d6H98/wlye7xCAD88/pX/J/sfjX6hfgn0Qf07/h8gT9p/2XsAfzX+9f972XP7j/yfdV7d/pn2Bv109Lr2feiZ+3aOm0/jINH2qfv9QF73nvH7CGQvQGZOs6Sr9x7SsenCXrwDYXPVY0CeeerIUA0iKi/nkbhOTXmOIMNy2zaSN3IhPhmOKObYlWFVhbzd029mT7dgs5ANKJiCLh+QWkJ4Qgl/SNFbn8+oC2dpq2zIQ4lNdmz0oon2/3ahET2czi4fv5JOMrfXJ+L77jfqAAA/v/+V8/Wcso24VQziN0zTs7Mw9g8vlVyhM0eOA9mcHGZJX52GyuxrHpMRUykIG67V4CvTHAX/+e7U/snU5zvftxB7/Ml5kT/+dL8Hl10B8oaHGtLtBzSBQuigGntDyyHXAI0ZCCKCd4V4UW69d5t5tiF3rgdUQO/wqwWHB+OStNrHhln9zyjQ0UZSXyCSBqYKC7Sf2FZhFAmij+8dHsYr9qzBv+uAUjmTUZ8Wu8p8TgVkUTEt8Y5CXelGFaIxdvpWp9bm+/oW/iUYNBpwkLsYUdm/aU+VTv+aHbX+7cx/erZrffZN+0oFr5TqLGmaccfO9nG+Z1Pejpw6a8W+VKGCJJChAP0+rufsodGAmA087IZnda/RzX+Y0V0rw97IN+AL6iNF/aNKf/8pS+fap9neYPPIuzH3QD1d0xOvx/YgrphWfHP4MO1idSifKn+6mlFfYOw0yZTh5uJlJPjhFGb9ivPl8DqEOI2jrf9zSyMv40emy6Sbwib7zg1Ncl8a5wI6HI9vMuzFj/pBo4TQrL9UF8DEM6E4Ui/WGJMcM0/uZhZy7tL37utpEZxmlH5g2yaHzaJeghlGobw2aHjg0V6s9l+wNJZQe23gtU6K+tfCxcL8HAsQm/4NnD2Ndby8CQL4Va3IgYrkdifn+qrNStC8mp3APdAztKGgjwkiqyWiw15hhVRL0RIePUpQYi/hEyRjtpRyCP6p6FIPjugKG3q98EMezMLrer53Dt9hl3dUEmSvX++4RjjXlaQMcrXx32sQ8plQ+ZphN6w1/DPPLnw/hLi/7/nIxZgzFqjlSCeRRMzvQR8QmTLsxTGQ04uPEKJ4ruU4hK/25kSshhH8nT8K8zci4tdDpXHQ07NHW7iAbQPmC3rXHbRRIiNagncxzyDy1fFS5TlRqzBho1rxKOi4V/t+sC7BbkRTF+Qu0HltJNtGsi6NLXuMQSXV5mzZTNYae67PuS8KDpVcEfLth7pBbQIND+qTuETTtNmIYluxB9U3/NwM6suUo9iO++3jvc/a7cM51kEUkbJwqXRztdx+ByAnc4tXS1bZ7X2DckoKDmn9TGJooX2WA7F1GRFLw9z9+UnATC1fkbVg8l++CyKHqc8mm8Z5Cn/nZWl8N64aKd3qVO+v9U34lsWD+WsfpfajQqgGHXUxVm/a3XUHjZSGzevj996eRob6tDP81XiEAjybSUm4533L1+OSXNnwoDpiRf6Oq/6I931TnQt185bBGpRtghZ2Us7iWIgd5/LzWlEWQ5m7n/W9+Jj1UDdTELEWWx5oUHT+L9eYXVA3C67ziv6ZmDFDdiho+L58L4cWfxRGjpG5w10njVS8QTPFwpaG8SK/yWdtql/GyzSbCaQ6Fkj0nrmjZul4mA/dqv9brhFR1aBAd/sBnenG8fOK7by/NNO+8ljJvfBvqCVw3NY9xGjBa1L8qHI/8Lei+ADXI6jRuyl0X8teHN0kA6lPPLyTNu/rz9o+liHiOc5NlOjExRegHlQuxKRlCHkwNVuARVsx62DSn02R7JEeJeE336ZoodtOAjd3iQKV8/XgMrmG0P7CRh8QMrqk0Ma9s1JWQmsZwoPhT5v9CO69DyPzPwHE2Qtfj5/3GPR8XJ6xJXIfQD1TS7ze1TbkghXLv4iLv5UkLuRMxqtMBNuyJow0vSCL1kr3gXjqIiX6KHMaPChZJ+I5fNnRotYaQ4JraFm2If0dFczXCLHsIU3le+WahcVLeheBwzSO8fs0nATYVUBsd8JLA7xIUhcXj0rmcHlwxMp/UHJlIBzfNcu6aPzZpoSyU6XVvQKszSRovx6KwYY7sp85CVjWbUC6a8cJHUZuhN+TH//plJqhPnSlXdV52oo7NtYnxNf+6bnqg4GymDxz7RISW8GFM944+eei1Yw1ThhsM8zxU1j0D5JmfQk07AaQ4na447BUP/cDATRMbHzWLp1tqLChK2bq7T4Ntbv6oyBymFeRbiD2m5cjXe7A5QP3d/sOgpMl+eICbcrRLHLh93kc5ElouEreo+2xHjH5b5XF9SsbZzKvVFYD2/ly4Bg0r5eRHnwranO5HtwNLsAmKZDPnsC1hp5QSp/ACQCsh6SC6JiDBedNenZhCmo1JF5xZQVsiSzMKSTf/LxS4MXOUSosc4aLOj3s2ACJLvk8GWS9pM+f2rmtrn3ICdQyJhAHRwcp85q2+Ti5aGrWW45xT9TTN+bPU4FWodvNqsOzzoLZZH7w9OdoqH548EKI8gC2fldxCK382ptnuLOkoH7yozosH3ERfIo6GnxsiMkvZq1vMDuvDrnGW+JYatiECnsiHCb1bnN7OalBufK9eoi5R1i7mCaZRJ9SdL14ES5DwfoJlEXwm1E9WUPdZFpUF0J5lW6AjmjjA0G9vaP2xNgnBl4diF+RAYgZ6Z2+1fuBYwcYFkX5WlUs7J7dqsdiEdn9ganMw17kxCAil8zmopGqpB2Hg34L283fHAHQbf8uMKGiKgXf6uAIDZl482yLnGVki68Fqo3mivk6cF4tFjRAn9d4onqEveAuGB6bJddqjkHW/oAZtrDlvvgGwEMN0nrlepqtAhj2OgeOFIRkAFE8E8uZUA0NizCly/M9n/fNCt0by3zzIB9AAAAAA=="><h3>Engenharia de Dados com IA</h3></article><article><img alt="" src="data:image/webp;base64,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"><h3>Inteligência Artificial e Automação de Processos</h3></article><article><img alt="" src="data:image/webp;base64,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"><h3>Engenharia de Contexto e Agentes de IA</h3></article></div>
+ </section>
+</main>
+<footer class="footer">
+ <div class="wrap">
+  <div class="footer-grid">
+   <div><a href="#inicio"><img src="data:image/webp;base64,UklGRvABAABXRUJQVlA4IOQBAAAQCwCdASoxAA8APiUOhUIhhv9VAAYAkSygFOVIrXpl8z/EDoAT3o9t3gGst/tmkAf3nyAP7BxDf6j+O3tE/339m/KPpCf8d/Ov/37gHQACuQTt3+JXxU27BUkGRgGepLgAAP76o3pcNyH7eUlPeasztxRngMXhgGuZTomstLl2Ydazs/6jOd5JxiFm0avMV7ZcFhYlR0pXFx/u5kwzkUjk6TwHFa/H+LR/LqP7txMWg/XCeEG6xrWMM0dyHnu002Euer1e5lsDfKBo4BjXtB/W/fYa0djng3JdKP/8z2Tx/6AG5//0mz5JH/wrnrP4wLD/kpyCGSn+XphppNNiRokNsM7IqfS8ngHfQMRyTkO20+bjEEgXS1av5J0RpLyIT453djGdbiUwg0KuqVMFTpKvuDH5GMy/1pAvWv+SA/zZtmoWPJ//d5+ajBEm7ye6VC/y0q+eAz/0TYIbvzx5u6fwJSmbRoW2twqpOKhfa0puDiChRPNVz6+Kosf80sWpEUQj+EBE3J9/+K1t8XElrfH2vy7FrNwz/hM9327F3uN5uJGwZ3VQwvDm/Q52jdFd/QAtvJEFRl+X6sXuSfGESesRTDsbMWK93veDh8bQ+1v/5QU+cHhgcQ7jWgQmcJsrZUcehQAA" alt="Faculdade Infnet"></a><p>Faculdade Infnet</p><p>Graduação e pós-graduação em tecnologia.</p></div>
+   <div><h3>Sobre o MBA</h3><a href="#matriz">Matriz curricular</a><a href="#sobre">Sobre o curso</a><a href="#publico">Para quem é este MBA</a></div>
+   <div><h3>Experiência acadêmica</h3><a href="#diferenciais">Diferenciais</a><a href="#blueprint">Blueprint do MBA Live</a><a href="#depoimentos">Depoimentos</a></div>
+   <div><h3>Carreira em IA</h3><a href="#proximo">Próximo nível na carreira</a><a href="#carreira">Sua carreira após o curso</a><a href="#relacionados">MBAs relacionados</a></div>
+   <div><h3>Mais informações</h3><a href="#duvidas">Dúvidas frequentes</a><a href="#informacoes">Informações e valores</a></div>
+  </div>
+  <small>Faculdade Infnet · Página de teste</small>
+ </div>
+</footer>
+<script>
+const contactButton = document.getElementById('contact-button');
+contactButton.addEventListener('click', () => {
+  const message = document.getElementById('contact-demo');
+  message.hidden = !message.hidden;
+  contactButton.setAttribute('aria-expanded', String(!message.hidden));
+});
+</script>
+</body>
+</html>
