@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enade 2025 | Design Gráfico ECDD</title>
+<style>
+  .ecdd-enade {
+    --terracota: #a5462e;
+    --laranja: #c14b1b;
+    --ink: #302822;
+    --muted: #594a42;
+    --cards-width: 680px;
+    padding: clamp(22px, 3vw, 34px) 16px;
+    background: #fff;
+    color: var(--ink);
+    font: 1rem/1.5 "Montserrat", "Avenir Next", system-ui, sans-serif;
+    text-align: center;
+  }
+  .ecdd-enade *, .ecdd-enade *::before, .ecdd-enade *::after { box-sizing: border-box; }
+  .ecdd-enade__inner { max-width: 1140px; margin-inline: auto; }
+  .ecdd-enade__inner > header { max-width: 770px; margin-inline: auto; }
+  .ecdd-enade h2 {
+    margin: 0;
+    color: var(--laranja);
+    font-size: clamp(1.3rem, 2.8vw, 2rem);
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: -.012em;
+    text-wrap: balance;
+  }
+  .ecdd-enade__copy {
+    margin: 14px auto 0;
+    color: var(--muted);
+    font-size: .875rem;
+  }
+  .ecdd-enade__copy strong { color: var(--ink); }
+  .ecdd-enade__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(5px, 1.5vw, 14px);
+    max-width: var(--cards-width);
+    margin: clamp(40px, 4.8vw, 54px) auto 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ecdd-enade__metric {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-height: clamp(158px, 20vw, 206px);
+    gap: 13px;
+    padding: 22px clamp(16px, 2vw, 22px);
+    border-radius: 5px;
+    background: var(--terracota);
+    box-shadow: 0 3px 10px rgb(58 29 19 / 14%);
+    color: #fff;
+    line-height: 1.25;
+  }
+  .ecdd-enade__metric strong {
+    color: inherit;
+    font-size: clamp(2.15rem, 5vw, 3.1rem);
+    font-weight: 850;
+    line-height: 1;
+  }
+  .ecdd-enade__metric span { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 500; }
+  .ecdd-enade__metric small { display: block; margin-top: 2px; font-size: .94em; font-weight: 400; }
+  .ecdd-enade__links {
+    max-width: var(--cards-width);
+    margin: 16px auto 0;
+    text-align: left;
+    color: var(--muted);
+    font-size: .66rem;
+    font-weight: 300;
+  }
+  .ecdd-enade__links a {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .ecdd-enade__links a:hover { text-decoration-thickness: 2px; }
+  .ecdd-enade a:focus-visible { outline: 2px solid var(--terracota); outline-offset: 3px; }
+  @media (min-width: 901px) {
+    .ecdd-enade { --cards-width: 840px; }
+    .ecdd-enade__metric span { white-space: nowrap; }
+  }
+  @media (min-width: 561px) and (max-width: 900px) {
+    .ecdd-enade {
+      --cards-width: 640px;
+      padding-inline: 24px;
+    }
+    .ecdd-enade__metrics { gap: 10px; }
+    .ecdd-enade__metric {
+      min-height: 156px;
+      padding-inline: 16px;
+    }
+  }
+  @media (max-width: 560px) {
+    .ecdd-enade { --cards-width: 300px; }
+    .ecdd-enade__metrics {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 32px;
+    }
+    .ecdd-enade__metric { min-height: 134px; }
+  }
+</style>
+</head>
+<body style="margin: 0">
+<main>
+  <section class="ecdd-enade" aria-labelledby="ecdd-enade-titulo">
+    <div class="ecdd-enade__inner">
+      <header>
+        <h2 id="ecdd-enade-titulo">Enade 2025 — Nem todo EAD é igual, e os resultados comprovam.</h2>
+        <p class="ecdd-enade__copy">Design Gráfico da ECDD foi o <strong>único curso a distância e de instituição privada entre os dez primeiros</strong>. Aqui, você tem aulas ao vivo com professores de mercado, interage com a turma e aprende com projetos.</p>
+      </header>
+
+      <ul class="ecdd-enade__metrics" aria-label="Resultados de Design Gráfico da ECDD no Enade 2025">
+        <li class="ecdd-enade__metric">
+          <strong>3ª</strong><span>maior nota do Brasil <small>entre 8.711 cursos</small></span>
+        </li>
+        <li class="ecdd-enade__metric">
+          <strong>1º</strong><span>em Design EAD</span>
+        </li>
+        <li class="ecdd-enade__metric">
+          <strong>2º</strong><span>em Design <small>incluindo os presenciais</small></span>
+        </li>
+      </ul>
+
+      <p class="ecdd-enade__links">
+        Fontes:
+        <a href="https://oglobo.globo.com/brasil/noticia/2026/12/10/enade-confira-os-10-cursos-que-tiveram-as-maiores-notas.ghtml">Reportagem de O Globo</a> ·
+        <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enade/resultados/2025">Dados do Inep</a>
+      </p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
